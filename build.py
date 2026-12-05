@@ -312,7 +312,7 @@ a{color:var(--accent)}
 .prog-bar i{display:block;height:100%;background:var(--accent);width:0;transition:width .3s}
 .prog-txt{font-size:12px;color:var(--sub);font-variant-numeric:tabular-nums}
 /* screens */
-.screen{padding:16px 18px 8px;flex:1}
+.screen{padding:16px 18px calc(57px + 24px + env(safe-area-inset-bottom));flex:1}
 .rule{height:1px;background:var(--line);margin:14px 0}
 .kicker{font-size:11.5px;letter-spacing:.14em;color:var(--accent);text-transform:uppercase;margin-bottom:4px}
 .lede{font-size:13.5px;color:var(--sub);margin:2px 0 14px}
@@ -478,7 +478,18 @@ const AXES = [
 ];
 
 const $ = (id) => document.getElementById(id);
-const todayDate = DATA.days[0].date;   // 데이터는 최신 날짜가 먼저
+function isoLocal(d){
+  const p2 = (n) => String(n).padStart(2, '0');
+  return d.getFullYear() + '-' + p2(d.getMonth() + 1) + '-' + p2(d.getDate());
+}
+function dateAt(offset){                    // 기기 시간대(한국) 기준 오늘에서 offset일 전
+  const d = new Date();
+  d.setHours(12, 0, 0, 0);
+  d.setDate(d.getDate() - offset);
+  return isoLocal(d);
+}
+const DATES = Array.from({length: DATA.days.length}, (_, i) => dateAt(i));  // DATES[0] = 오늘
+const todayDate = DATES[0];
 let view = {name:'today'};
 let pending = null;
 
@@ -495,12 +506,15 @@ function profile(){ return {
   school: ls('profile.school') || ''
 }; }
 function answerOf(date, i){ const v = ls('answer.' + date + '.' + i); return v === null ? null : parseInt(v, 10); }
+function dayOf(date){
+  const i = DATES.indexOf(date);
+  return i < 0 ? null : DATA.days[i];
+}
 function answeredCount(date){
-  const d = DATA.days.find(x => x.date === date);
+  const d = dayOf(date);
   return d ? d.items.filter((_, i) => answerOf(date, i) !== null).length : 0;
 }
 function curDate(){ return view.date || todayDate; }
-function dayOf(date){ return DATA.days.find(d => d.date === date); }
 function axisName(axis){
   const p = profile();
   if (axis.k === 'age')    return p.age ? p.age : axis.lbl;
@@ -509,12 +523,12 @@ function axisName(axis){
 }
 function streak(){
   let s = 0;
-  const idx = DATA.days.findIndex(d => d.date === todayDate);
-  for (let i = idx; i >= 0; i--){
-    const d = DATA.days[i];
-    const n = answeredCount(d.date);
+  for (let i = 0; i < DATES.length; i++){
+    const d = dayOf(DATES[i]);
+    if (!d) break;
+    const n = answeredCount(DATES[i]);
     if (n === 3) s++;
-    else if (i === idx) continue;   // 오늘 아직 안 했으면 어제부터 센다
+    else if (i === 0) continue;     // 오늘 아직 안 했으면 어제부터 센다
     else break;
   }
   return s;
@@ -553,8 +567,8 @@ function updateMast(){
   $('progTxt').textContent = n + '/3';
   $('progFill').style.width = (n / 3 * 100) + '%';
   ['navToday','navPast','navSet'].forEach(id => $(id).removeAttribute('aria-current'));
-  if (view.name === 'today') $('navToday').setAttribute('aria-current','page');
-  if (view.name === 'past' || view.name === 'result') $('navPast').setAttribute('aria-current','page');
+  if (view.name === 'today' || view.name === 'q') $('navToday').setAttribute('aria-current','page');
+  if (view.name === 'past') $('navPast').setAttribute('aria-current','page');
   if (view.name === 'settings' || view.name === 'privacy') $('navSet').setAttribute('aria-current','page');
 }
 function cardHTML(item, i, date){
@@ -570,13 +584,9 @@ function cardHTML(item, i, date){
 function renderToday(){
   const day = dayOf(todayDate);
   const n = answeredCount(todayDate);
-  const later = new Date(todayDate + 'T00:00:00');
-  const today = new Date(); today.setHours(0,0,0,0);
-  const stale = today > later;
   let h = '';
   h += '<div class="kicker">오늘의 세 문항</div>';
-  h += '<div class="lede">' + fmtDate(todayDate) + ' ' + wd(todayDate) + ' · 3분이면 끝납니다' +
-       (stale ? ' · 지금은 ' + (+todayDate.slice(5,7)) + '월 ' + (+todayDate.slice(8,10)) + '일 자 예시 문항입니다' : '') + '</div>';
+  h += '<div class="lede">' + fmtDate(todayDate) + ' ' + wd(todayDate) + ' · 3분이면 끝납니다</div>';
   if (n === 3){
     h += '<div class="notice" style="margin:0 0 14px"><b>오늘 3문항을 모두 마쳤습니다.</b> 연속 ' + streak() +
          '일째입니다. 내일 아침에 새 문항이 열립니다.</div>';
@@ -585,14 +595,14 @@ function renderToday(){
   h += '<div class="rule"></div>';
   h += '<div class="legal"><p>정치·선거 관련 문항은 다루지 않습니다.</p>' +
        '<p>결과는 참고용 표본이며 여론조사가 아닙니다. 분포는 실제 집계가 아닌 <b>샘플 데이터</b>입니다.</p>' +
-       '<p>답과 설정은 이 기기에만 저장되며 서버로 보내지 않습니다. <a href="#" onclick="go(\'privacy\');return false">개인정보처리방침</a></p></div>';
+       '<p>답과 설정은 이 기기에만 저장되며 서버로 보내지 않습니다. <a href="privacy.html" onclick="go(\'privacy\');return false">개인정보처리방침</a></p></div>';
   $('screen').innerHTML = h;
 }
 function renderQuestion(){
   const item = dayOf(view.date).items[view.i];
   const a = answerOf(view.date, view.i);
   const sel = view.sel;
-  let h = '<div class="qhead"><button class="back" onclick="go(\'' + (view.from || 'today') + '\')">← 오늘</button>' +
+  let h = '<div class="qhead"><button class="back" onclick="go(\'' + (view.from || 'today') + '\')">← ' + (view.from === 'past' ? '지난 문항' : '오늘') + '</button>' +
           '<span class="meta" style="margin:0">' + (view.i+1) + ' / 3 · ' + fmtDate(view.date) + '</span></div>';
   h += '<div class="qtitle">' + esc(item.title) + '</div>';
   h += '<div class="qsum">' + item.sum.map(s => '<p>' + esc(s) + '</p>').join('') + '</div>';
@@ -665,13 +675,15 @@ function renderResult(){
 }
 function renderPast(){
   let h = '<div class="kicker">지난 문항</div><div class="lede">최근 7일 · 내가 고른 답과 그날의 분포</div>';
-  DATA.days.forEach(d => {
-    const n = answeredCount(d.date);
-    h += '<button class="day" onclick="openQ(\'' + d.date + '\',0)">' +
-      '<div class="day-h">' + (+d.date.slice(5,7)) + '월 ' + (+d.date.slice(8,10)) + '일 ' + wd(d.date) +
-      '<span>' + n + '/3 답함</span></div>';
+  DATES.forEach(date => {
+    const d = dayOf(date);
+    if (!d) return;
+    const n = answeredCount(date);
+    h += '<button class="day" onclick="openQ(\'' + date + '\',0)">' +
+      '<div class="day-h">' + (+date.slice(5,7)) + '월 ' + (+date.slice(8,10)) + '일 ' + wd(date) +
+      (date === todayDate ? ' · 오늘' : '') + '<span>' + n + '/3 답함</span></div>';
     d.items.forEach((it, i) => {
-      const a = answerOf(d.date, i);
+      const a = answerOf(date, i);
       h += '<div class="day-row' + (a !== null ? ' done' : '') + '"><i>' + (i+1) + '</i><span>' + esc(it.title) + '</span>' +
            (a !== null ? '<b>✓</b>' : '<b style="color:var(--muted)">·</b>') + '</div>';
     });
@@ -699,7 +711,7 @@ function renderSettings(){
   h += '<div class="legal"><p>버전 1.0 · 2026년 12월 · 비공개 베타</p>' +
        '<p>이슈 요약은 편집 예시이고, 분포는 실제 집계가 아닌 샘플 데이터입니다.</p>' +
        '<p>오프라인에서도 열립니다. 새 문항은 앱을 새로 열 때 갱신됩니다.</p>' +
-       '<p><a href="#" onclick="go(\'privacy\');return false">개인정보처리방침</a></p></div>';
+       '<p><a href="privacy.html" onclick="go(\'privacy\');return false">개인정보처리방침</a></p></div>';
   h += '<div class="sect-h">데이터</div>';
   h += '<button class="cta ghost" onclick="document.getElementById(\'resetSheet\').hidden=false">내 답·설정 초기화</button>';
   h += '<div class="legal" style="margin-top:14px"><p>정치·선거 관련 문항은 다루지 않습니다. 결과는 참고용 표본이며 여론조사가 아닙니다.</p></div>';
@@ -741,6 +753,9 @@ function renderPrivacy(){
   h += '<div class="legal" style="font-size:13.5px;color:var(--ink2)"><p>지금 버전의 분포는 실제 이용자 집계가 아니라 <b>샘플 데이터</b>입니다. 정식 서비스에서는 기기에 저장된 답을 모아 집계하며, 그때도 확률 표본이 아니므로 오차범위를 표시하지 않고 “참여자 N명 중 X%”로만 씁니다.</p></div>';
   h += '<div class="sect-h">다루지 않는 것</div>';
   h += '<div class="legal" style="font-size:13.5px;color:var(--ink2)"><p>정치·선거·정당·후보 관련 문항은 다루지 않습니다. 결과는 참고용 표본이며 여론조사가 아닙니다.</p></div>';
+  h += '<div class="sect-h">문의처</div>';
+  h += '<div class="legal" style="font-size:13.5px;color:var(--ink2)"><p>아침 세 문항 운영 · ryankiminkorea@gmail.com</p>' +
+       '<p>시행일 2026년 12월 6일. 내용이 바뀌면 이 화면에서 알립니다.</p></div>';
   $('screen').innerHTML = h;
   window.scrollTo(0,0);
 }
@@ -789,8 +804,8 @@ MANIFEST = {
 }
 
 SW = """/* 아침 세 문항 — 앱 셸 캐시 (오프라인에서도 열림) */
-const CACHE = 'm3-v1';
-const ASSETS = ['./', './index.html', './manifest.json', './icons/icon-192.png', './icons/icon-512.png'];
+const CACHE = 'm3-v2';
+const ASSETS = ['./', './index.html', './privacy.html', './manifest.json', './icons/icon-192.png', './icons/icon-512.png'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS)).then(() => self.skipWaiting()));
@@ -818,6 +833,59 @@ self.addEventListener('fetch', (e) => {
     return res;
   }).catch(() => hit)));
 });
+"""
+
+
+PRIVACY_HTML = """<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#f6f1e6">
+<title>개인정보처리방침 · 아침 세 문항</title>
+<style>
+:root{--paper:#f6f1e6;--ink:#171310;--ink2:#3a332b;--sub:#6b6257;--line:#d9d0bf;--accent:#a8342a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Pretendard","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;font-size:16px;line-height:1.65}
+main{max-width:640px;margin:0 auto;padding:28px 20px 60px}
+a{color:var(--accent)}
+.k{font-size:12px;letter-spacing:.14em;color:var(--accent)}
+h1{font-size:24px;line-height:1.35;margin:8px 0 6px}
+h2{font-size:16px;margin:26px 0 8px;padding-bottom:5px;border-bottom:1.5px solid var(--ink)}
+p{margin:0 0 8px;color:var(--ink2)}
+ul{margin:4px 0 8px;padding-left:20px;color:var(--ink2)}
+li{margin-bottom:4px}
+.meta{font-size:13px;color:var(--sub)}
+.back{display:inline-block;margin-top:28px;font-size:14px}
+</style></head><body><main>
+<div class="k">아침 세 문항 · 비공개 베타</div>
+<h1>개인정보처리방침</h1>
+<p class="meta">시행일 2026년 12월 6일 · 버전 1.0</p>
+
+<h2>1. 수집하는 항목</h2>
+<ul>
+<li>나이대, 지역(시·군), 학교 이름 — 모두 <b>선택</b> 입력이며, 비워 두어도 앱을 쓸 수 있습니다.</li>
+<li>문항별 답(선택지 번호), 연속 참여 일수.</li>
+</ul>
+<p>이름, 전화번호, 주민등록번호, 위치, 연락처, 사진은 수집하지 않습니다.</p>
+
+<h2>2. 저장 위치와 전송</h2>
+<p>위 항목은 <b>사용자 기기의 브라우저 저장소(localStorage)에만</b> 저장됩니다. 서버로 전송하지 않고, 계정을 만들지 않으며, 로그인도 없습니다. 광고·분석 도구를 넣지 않았습니다.</p>
+<p>이 앱은 GitHub Pages로 정적 파일을 제공하며, 접속 시 호스팅 사업자(GitHub)가 통상적인 접속 기록(IP 등)을 남길 수 있습니다. 이는 앱이 수집하는 정보가 아닙니다.</p>
+
+<h2>3. 보관 기간과 삭제</h2>
+<p>기기에 저장된 값은 사용자가 지울 때까지 남습니다. 앱의 <b>설정 → 내 답·설정 초기화</b>를 누르면 즉시 모두 삭제됩니다. 브라우저 저장소를 지우거나 앱을 삭제해도 함께 사라집니다. 서버에 보관하는 값이 없으므로 별도의 삭제 요청은 필요하지 않습니다.</p>
+
+<h2>4. 분포 표시에 대하여</h2>
+<p>현재 버전이 보여 주는 분포는 실제 이용자 집계가 아니라 <b>샘플 데이터</b>입니다. 실제 서비스에서는 이용자가 남긴 답을 모아 집계하며, 확률 표본이 아니므로 오차범위를 표시하지 않고 "참여자 N명 중 X%"로만 표기합니다. 결과는 참고용 표본이며 여론조사가 아닙니다.</p>
+
+<h2>5. 다루지 않는 내용</h2>
+<p>정치·선거·정당·후보 관련 문항은 다루지 않습니다.</p>
+
+<h2>6. 문의처</h2>
+<p>아침 세 문항 운영 · <a href="mailto:ryankiminkorea@gmail.com">ryankiminkorea@gmail.com</a></p>
+
+<a class="back" href="./">← 아침 세 문항으로</a>
+</main></body></html>
 """
 
 
@@ -863,6 +931,8 @@ if __name__ == "__main__":
     with open(os.path.join(OUT, "sw.js"), "w", encoding="utf-8") as f:
         f.write(SW)
     make_icons()
+    with open(os.path.join(OUT, "privacy.html"), "w", encoding="utf-8") as f:
+        f.write(PRIVACY_HTML)
     total = sum(len(d["items"]) for d in DATA["days"])
     print("days", len(DATA["days"]), "items", total)
     for d in DATA["days"]:

@@ -1,6 +1,6 @@
 /* 아침 세 문항 — 앱 셸 캐시 (오프라인에서도 열림) */
-const CACHE = 'm3-v1';
-const ASSETS = ['./', './index.html', './manifest.json', './icons/icon-192.png', './icons/icon-512.png'];
+const CACHE = 'm3-v2';
+const ASSETS = ['./', './index.html', './privacy.html', './manifest.json', './icons/icon-192.png', './icons/icon-512.png'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS)).then(() => self.skipWaiting()));
