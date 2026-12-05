@@ -253,7 +253,7 @@ function answeredCount(date){
 function curDate(){ return view.date || todayDate; }
 function axisName(axis){
   const p = profile();
-  if (axis.k === 'age')    return p.age ? p.age : axis.lbl;
+  if (axis.k === 'age')    return p.age ? '우리 나이대 · ' + p.age : axis.lbl;
   if (axis.k === 'region') return p.region ? p.region : axis.lbl;
   return p.school ? p.school + ' 동창' : axis.lbl;
 }
