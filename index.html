@@ -226,6 +226,21 @@ function dateAt(offset){                    // 기기 시간대(한국) 기준 �
 }
 const DATES = Array.from({length: DATA.days.length}, (_, i) => dateAt(i));  // DATES[0] = 오늘
 const todayDate = DATES[0];
+/* 날짜와 문항 묶음을 한 번 정하면 그대로 고정한다(지난 답이 다른 문항에 붙지 않도록). */
+let DAYMAP = (() => {
+  try { return JSON.parse(ls('daymap') || '{}'); } catch (e) { return {}; }
+})();
+function ensureDaymap(){
+  const used = new Set(Object.values(DAYMAP));
+  DATES.forEach(d => {
+    if (d in DAYMAP) return;
+    let idx = 0;
+    while (used.has(idx)) idx++;
+    if (idx < DATA.days.length){ DAYMAP[d] = idx; used.add(idx); }
+  });
+  Object.keys(DAYMAP).forEach(k => { if (DATES.indexOf(k) < 0) delete DAYMAP[k]; });
+  ls('daymap', JSON.stringify(DAYMAP));
+}
 let view = {name:'today'};
 let pending = null;
 
@@ -243,8 +258,7 @@ function profile(){ return {
 }; }
 function answerOf(date, i){ const v = ls('answer.' + date + '.' + i); return v === null ? null : parseInt(v, 10); }
 function dayOf(date){
-  const i = DATES.indexOf(date);
-  return i < 0 ? null : DATA.days[i];
+  return (date in DAYMAP) ? DATA.days[DAYMAP[date]] : null;
 }
 function answeredCount(date){
   const d = dayOf(date);
@@ -506,6 +520,7 @@ function go(name, privFrom){
 (function(){
   const q = new URLSearchParams(location.search);
   if (q.get('screen') === 'result' || q.get('screen') === 'question') { /* 테스트용 진입 */ }
+  ensureDaymap();
   render();
   if (!ls('onboarded')) $('sheet').hidden = false;
   if ('serviceWorker' in navigator && location.protocol === 'https:'){
