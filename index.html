@@ -212,8 +212,7 @@ const AXES = [
 ];
 
 const $ = (id) => document.getElementById(id);
-const last = DATA.days[DATA.days.length - 1];
-const todayDate = last.date;
+const todayDate = DATA.days[0].date;   // 데이터는 최신 날짜가 먼저
 let view = {name:'today'};
 let pending = null;
 
@@ -400,7 +399,7 @@ function renderResult(){
 }
 function renderPast(){
   let h = '<div class="kicker">지난 문항</div><div class="lede">최근 7일 · 내가 고른 답과 그날의 분포</div>';
-  DATA.days.slice().reverse().forEach(d => {
+  DATA.days.forEach(d => {
     const n = answeredCount(d.date);
     h += '<button class="day" onclick="openQ(\'' + d.date + '\',0)">' +
       '<div class="day-h">' + (+d.date.slice(5,7)) + '월 ' + (+d.date.slice(8,10)) + '일 ' + wd(d.date) +
