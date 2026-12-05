@@ -351,7 +351,7 @@ function renderQuestion(){
   });
   h += '<div class="lock"><span>🔒</span><span>답하기 전에는 결과를 볼 수 없습니다. 답을 고르면 우리 나이대·지역·동창의 분포가 열립니다.</span></div>';
   if (a !== null){
-    h += '<button class="cta" onclick="openResult(\'' + view.date + '\',' + view.i + ')">이미 답한 문항 · 결과 보기</button>';
+    h += '<button class="cta sticky" onclick="openResult(\'' + view.date + '\',' + view.i + ')">이미 답한 문항 · 결과 보기</button>';
   } else {
     h += '<button class="cta sticky" id="submit" ' + (sel === undefined ? 'disabled' : '') + ' onclick="submitAnswer()">답하고 결과 보기</button>';
   }
