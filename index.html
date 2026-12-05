@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f6f1e6">
+<meta name="description" content="매일 아침 이슈 3건, 이슈마다 한 문항. 답하면 우리 나이대·지역·동창의 분포가 열립니다. 비공개 베타.">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="세문항">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>아침 세 문항</title>
+<style>
+:root{
+  --paper:#f6f1e6; --paper2:#fffdf7; --ink:#171310; --ink2:#3a332b;
+  --sub:#6b6257; --muted:#8b8174; --line:#d9d0bf; --line2:#e8e0d1;
+  --accent:#a8342a; --accent-soft:#f0e0da; --track:#e3dac9; --bar:#9c917d;
+  --display:"Black Han Sans","Pretendard","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  --read:"Pretendard","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,-apple-system,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --paper:#14120f; --paper2:#1d1a16; --ink:#f3ede1; --ink2:#ddd5c6; --sub:#a89e8d;
+    --muted:#8f8574; --line:#332e27; --line2:#292520; --accent:#e0776a; --accent-soft:#33221e;
+    --track:#332e27; --bar:#6d6453; }
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--read);font-size:16px;line-height:1.5;
+  -webkit-font-smoothing:antialiased;overscroll-behavior-y:none}
+h1,h2,h3{margin:0;font-weight:400}
+p{margin:0}
+button{font-family:inherit;font-size:16px;color:inherit;border:0;background:none;padding:0;cursor:pointer}
+a{color:var(--accent)}
+[hidden]{display:none!important}
+.wrap{max-width:430px;margin:0 auto;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;
+  background:var(--paper);padding-bottom:calc(64px + env(safe-area-inset-bottom))}
+/* masthead */
+.mast{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1.5px solid var(--ink);padding:10px 18px 8px}
+.mast-row{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.brand{font-family:var(--display);font-size:21px;letter-spacing:.02em}
+.brand em{font-style:normal;color:var(--accent)}
+.mast-meta{font-size:12px;color:var(--sub);letter-spacing:.02em}
+.prog{display:flex;align-items:center;gap:8px;margin-top:8px}
+.prog-bar{flex:1;height:5px;background:var(--track);border-radius:3px;overflow:hidden}
+.prog-bar i{display:block;height:100%;background:var(--accent);width:0;transition:width .3s}
+.prog-txt{font-size:12px;color:var(--sub);font-variant-numeric:tabular-nums}
+/* screens */
+.screen{padding:16px 18px 8px;flex:1}
+.rule{height:1px;background:var(--line);margin:14px 0}
+.kicker{font-size:11.5px;letter-spacing:.14em;color:var(--accent);text-transform:uppercase;margin-bottom:4px}
+.lede{font-size:13.5px;color:var(--sub);margin:2px 0 14px}
+/* issue card */
+.card{background:var(--paper2);border:1px solid var(--line);border-radius:2px;padding:14px 14px 12px;margin-bottom:12px;
+  display:block;width:100%;text-align:left}
+.card:active{background:var(--accent-soft)}
+.card-top{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.num{font-family:var(--display);font-size:13px;color:var(--accent);border:1px solid var(--accent);
+  width:22px;height:22px;display:grid;place-items:center;border-radius:50%;flex:0 0 auto}
+.card h3{font-size:17.5px;line-height:1.36;letter-spacing:-.01em;font-weight:700}
+.card .sum{font-size:14px;color:var(--ink2);margin-top:6px}
+.card .sum span{display:block}
+.card .why{font-size:13px;color:var(--sub);margin-top:8px;padding-left:9px;border-left:2px solid var(--accent)}
+.meta{font-size:12px;color:var(--muted);margin-top:8px}
+.done-tag{font-size:11.5px;color:var(--accent);border:1px solid var(--accent);border-radius:99px;padding:1px 7px}
+/* question view */
+.qhead{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.back{min-width:44px;min-height:44px;display:flex;align-items:center;gap:4px;font-size:14px;color:var(--sub);margin-left:-8px}
+.qtitle{font-size:21px;line-height:1.34;font-weight:800;letter-spacing:-.015em;margin-bottom:10px}
+.qsum{font-size:15px;color:var(--ink2)}
+.qsum p+p{margin-top:5px}
+.why-box{background:var(--paper2);border:1px solid var(--line2);padding:11px 12px;margin:14px 0 0;font-size:14px}
+.why-box b{display:block;font-size:11.5px;letter-spacing:.1em;color:var(--accent);margin-bottom:3px}
+.ask{font-size:18px;font-weight:800;line-height:1.4;margin:20px 0 4px;letter-spacing:-.01em}
+.opt{display:flex;gap:11px;align-items:center;width:100%;min-height:56px;text-align:left;padding:14px 13px;
+  border:1.5px solid var(--line);background:var(--paper2);border-radius:3px;margin-top:10px;font-size:16px}
+.opt .mk{flex:0 0 auto;width:22px;height:22px;border-radius:50%;border:1.5px solid var(--muted);display:grid;place-items:center;font-size:11px}
+.opt[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.opt[aria-pressed="true"] .mk{border-color:var(--accent);background:var(--accent);color:#fff}
+.lock{display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--sub);margin-top:16px;
+  padding:11px 12px;border:1px dashed var(--line);border-radius:2px}
+.cta{display:block;width:100%;min-height:56px;background:var(--ink);color:var(--paper);border-radius:3px;
+  font-size:16.5px;font-weight:700;margin-top:16px}
+.cta:disabled{opacity:.32}
+.cta.ghost{background:none;color:var(--ink);border:1.5px solid var(--ink);font-weight:600}
+/* result */
+.res-top{text-align:center;padding:4px 0 10px}
+.res-k{font-size:11.5px;letter-spacing:.14em;color:var(--accent)}
+.res-h{font-size:20px;font-weight:800;line-height:1.4;margin-top:6px}
+.mine{display:inline-block;margin-top:10px;font-size:14px;background:var(--accent-soft);border:1px solid var(--accent);
+  color:var(--ink);padding:7px 12px;border-radius:2px}
+.axis{margin-top:18px}
+.axis-h{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1.5px solid var(--ink);padding-bottom:5px}
+.axis-h b{font-size:15px}
+.axis-h span{font-size:11.5px;color:var(--sub)}
+.row{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;margin-top:9px}
+.row .lab{font-size:13.5px;color:var(--ink2);line-height:1.3}
+.row.mine-row .lab{color:var(--ink);font-weight:700}
+.row .pct{font-size:13.5px;font-variant-numeric:tabular-nums;color:var(--sub);min-width:42px;text-align:right}
+.row.mine-row .pct{color:var(--accent);font-weight:700}
+.bar{grid-column:1/-1;height:7px;background:var(--track);border-radius:2px;overflow:hidden;margin-top:-3px}
+.bar i{display:block;height:100%;background:var(--bar)}
+.row.mine-row .bar i{background:var(--accent)}
+.notice{margin-top:20px;padding:12px;background:var(--paper2);border:1px solid var(--line);font-size:13px;color:var(--sub);line-height:1.55}
+.notice b{color:var(--ink)}
+/* past */
+.day{display:block;width:100%;text-align:left;border:1px solid var(--line);background:var(--paper2);
+  padding:12px 13px;margin-bottom:10px;border-radius:2px}
+.day-h{display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:700;margin-bottom:6px}
+.day-h span{font-size:11.5px;color:var(--sub);font-weight:400}
+.day-row{display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--ink2);margin-top:5px}
+.day-row i{font-style:normal;color:var(--muted);flex:0 0 auto;font-size:11px;width:14px}
+.day-row.done b{color:var(--accent);font-size:11px;flex:0 0 auto}
+/* settings */
+.field{margin-bottom:16px}
+.field label{display:block;font-size:13px;color:var(--sub);margin-bottom:5px}
+.field input,.field select{width:100%;min-height:50px;font-family:inherit;font-size:16px;color:var(--ink);
+  background:var(--paper2);border:1px solid var(--line);border-radius:2px;padding:0 12px;appearance:none}
+.field .hint{font-size:12px;color:var(--muted);margin-top:4px}
+.sect-h{font-family:var(--display);font-size:15px;margin:20px 0 8px;padding-bottom:5px;border-bottom:1.5px solid var(--ink)}
+.stat{display:flex;gap:10px;margin:10px 0 4px}
+.stat div{flex:1;border:1px solid var(--line);background:var(--paper2);padding:11px;text-align:center;border-radius:2px}
+.stat b{display:block;font-family:var(--display);font-size:24px;color:var(--accent)}
+.stat span{font-size:12px;color:var(--sub)}
+.legal{font-size:12px;color:var(--muted);line-height:1.6}
+.legal p+p{margin-top:4px}
+/* nav */
+.nav{position:fixed;bottom:0;left:0;right:0;z-index:30;background:var(--paper);border-top:1px solid var(--line);
+  padding-bottom:env(safe-area-inset-bottom)}
+.nav-in{max-width:430px;margin:0 auto;display:flex}
+.nav button{flex:1;min-height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  font-size:12px;color:var(--sub)}
+.nav button svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.7}
+.nav button[aria-current="page"]{color:var(--accent)}
+/* first run */
+.sheet{position:fixed;inset:0;z-index:60;background:rgba(20,17,13,.55);display:flex;align-items:flex-end}
+.sheet-in{background:var(--paper);width:100%;max-width:430px;margin:0 auto;padding:22px 20px calc(22px + env(safe-area-inset-bottom));
+  border-top:3px solid var(--accent);border-radius:6px 6px 0 0}
+.sheet h2{font-family:var(--display);font-size:20px;margin-bottom:10px}
+.sheet p{font-size:14px;color:var(--ink2);margin-bottom:8px;line-height:1.6}
+.sheet p.small{font-size:12.5px;color:var(--sub)}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(78px + env(safe-area-inset-bottom));
+  background:var(--ink);color:var(--paper);font-size:13.5px;padding:9px 14px;border-radius:99px;z-index:70;opacity:0;
+  transition:opacity .25s;pointer-events:none}
+.toast.on{opacity:.96}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (min-width:600px){ body{background:#e7e0d2}
+  @media (prefers-color-scheme: dark){ body{background:#0b0a08} }
+  .wrap,.nav{border-left:1px solid var(--line);border-right:1px solid var(--line)}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="mast">
+    <div class="mast-row">
+      <div class="brand">아침 <em>세</em> 문항</div>
+      <div class="mast-meta" id="mastDate">—</div>
+    </div>
+    <div class="prog">
+      <div class="prog-bar"><i id="progFill"></i></div>
+      <div class="prog-txt" id="progTxt">0/3</div>
+    </div>
+  </header>
+
+  <main class="screen" id="screen"></main>
+
+  <nav class="nav"><div class="nav-in">
+    <button id="navToday" aria-current="page" onclick="go('today')">
+      <svg viewBox="0 0 24 24"><path d="M4 5h16v14H4z"/><path d="M4 9h16M8 3v4M16 3v4"/></svg>오늘
+    </button>
+    <button id="navPast" onclick="go('past')">
+      <svg viewBox="0 0 24 24"><path d="M12 8v4l3 2"/><circle cx="12" cy="12" r="8"/></svg>지난 문항
+    </button>
+    <button id="navSet" onclick="go('settings')">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1l2-1.5-2-3.5-2.4 1a7 7 0 0 0-1.7-1L14.5 3h-4l-.4 2.5a7 7 0 0 0-1.7 1L6 5.5l-2 3.5L6 11a7 7 0 0 0 0 2l-2 1.5 2 3.5 2.4-1a7 7 0 0 0 1.7 1l.4 2.5h4l.4-2.5a7 7 0 0 0 1.7-1l2.4 1 2-3.5-2-1.5c.1-.3.1-.7.1-1z"/></svg>설정
+    </button>
+  </div></nav>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<div class="sheet" id="sheet" hidden>
+  <div class="sheet-in">
+    <div class="kicker">비공개 베타 · 샘플 데이터</div>
+    <h2>아침 세 문항에 오신 것을 환영합니다</h2>
+    <p>매일 아침 이슈 3건을 3분에 읽고, 이슈마다 한 문항에 답합니다. 답하면 <b>우리 나이대 · 우리 지역 · 우리 동창</b>이 각각 무엇을 골랐는지 열립니다.</p>
+    <p class="small"><b>지금 보이는 분포는 실제 사용자 집계가 아니라 샘플 데이터입니다.</b> 이슈 요약도 편집 예시이며, 실제 서비스에서는 매일 새로 씁니다. 답과 설정은 이 기기에만 저장되고 서버로 보내지 않습니다.</p>
+    <p class="small">정치·선거 관련 문항은 다루지 않습니다. 결과는 참고용 표본이며 여론조사가 아닙니다.</p>
+    <button class="cta" onclick="closeSheet()">확인하고 시작하기</button>
+  </div>
+</div>
+
+<div class="sheet" id="resetSheet" hidden>
+  <div class="sheet-in">
+    <h2>정말 초기화할까요?</h2>
+    <p>이 기기에 저장된 내 답, 나이대·지역·학교 설정, 연속 참여 기록이 모두 지워집니다. 되돌릴 수 없습니다.</p>
+    <button class="cta" onclick="doReset()">모두 지우기</button>
+    <button class="cta ghost" onclick="document.getElementById('resetSheet').hidden=true">취소</button>
+  </div>
+</div>
+
+<script>
+const DATA = {"days":[{"date":"2026-12-06","label":"12월 6일 일요일","items":[{"title":"겨울 전기요금, 이번 달 고지서가 무거운 이유","sum":["난방을 켜는 시간이 늘면서 겨울철 전기 사용량은 1년 중 가장 높은 구간에 들어섭니다.","주택용 전기는 많이 쓸수록 단가가 올라가는 구조라, 조금만 더 써도 고지서 금액이 크게 뛸 수 있습니다.","한전과 정부는 절전 안내와 함께 취약계층 지원 방안을 매년 겨울에 내놓고 있습니다."],"why":"우리 집 고지서를 줄이는 일은 결국 '무엇을, 언제 줄일까'를 정하는 일입니다.","src":["한국전력 전기요금 안내","산업통상자원부 보도자료"],"q":"이번 겨울, 우리 집 난방·전기 사용을 줄이기 위해 가장 먼저 할 일은?","opts":["안 쓰는 방 전등·대기전력 끄기","난방 온도 1~2도 낮추고 옷 입기","전기요금제 바꿔보기","딱히 줄일 생각 없다"],"dist":{"age":[32,28,22,18],"region":[23,37,17,23],"school":[40,36,11,13]},"n":{"age":312,"region":91,"school":24}},{"title":"연말정산 미리보기, 지금 확인하면 달라지는 것","sum":["국세청 홈택스는 연말정산 간소화 서비스로 의료비·교육비·보험료 자료를 한 번에 내려받게 합니다.","미리보기로 예상 세액을 확인하면 남은 달에 무엇을 더 챙겨야 하는지 정할 수 있습니다.","회사에 내는 서류와 시기는 회사마다 달라, 인사 담당 공지를 함께 봐야 합니다."],"why":"12월에 확인한 서류 한 장이 2월의 환급액을 바꿉니다.","src":["국세청 홈택스 안내","국세청 연말정산 안내"],"q":"연말정산 준비, 지금 어디까지 하셨나요?","opts":["간소화 자료까지 확인했다","대략 알고만 있다","올해는 아직 아무것도 안 했다","해당 없다(소득 없음 등)"],"dist":{"age":[27,29,31,13],"region":[27,30,28,15],"school":[30,38,23,9]},"n":{"age":312,"region":91,"school":21}},{"title":"이번 주 한파, 아침에 특히 조심해야 하는 이유","sum":["기상청은 이번 주 초반 기온이 크게 떨어지고 바람이 강해질 수 있다고 예보했습니다.","기온이 급격히 떨어지면 혈관이 수축해 혈압이 오르고, 이른 아침 야외 활동이 부담이 됩니다.","질병관리청은 한파 특보 때 외출 줄이기와 보온, 만성질환자 약 복용을 권고합니다."],"why":"같은 추위라도 새벽과 아침이 몸에는 더 무겁습니다.","src":["기상청 예보","질병관리청 국가건강정보포털"],"q":"한파가 올 때 당신의 아침은?","opts":["해 뜨고 나서 움직인다","평소처럼 아침 운동 나간다","실내에서만 지낸다","출근·집안일로 어쩔 수 없이 나간다"],"dist":{"age":[34,20,26,20],"region":[39,17,20,24],"school":[42,11,30,17]},"n":{"age":236,"region":126,"school":37}}]},{"date":"2026-12-05","label":"12월 5일 토요일","items":[{"title":"국민연금·퇴직연금, 12월에 챙겨 볼 것","sum":["국민연금은 가입 기간과 납부 예외 여부가 나중에 받는 금액을 좌우합니다.","퇴직연금은 운용 상품과 수수료를 1년에 한 번은 확인하도록 권고됩니다.","연말에는 회사와 개인 모두 납입 한도와 세액공제 여부를 정리하는 시기입니다."],"why":"노후 준비는 한 번의 결정보다 매년의 점검이 만듭니다.","src":["국민연금공단 안내","금융감독원 퇴직연금 안내"],"q":"노후 준비, 지금 가장 신경 쓰는 것은?","opts":["생활비가 얼마나 필요할지","건강과 의료비","자녀에게 부담 주지 않기","아직 생각해 본 적 없다"],"dist":{"age":[33,28,19,20],"region":[37,36,17,10],"school":[42,29,19,10]},"n":{"age":287,"region":91,"school":24}},{"title":"버스·지하철 요금, 오르면 무엇이 바뀌나","sum":["지자체는 대중교통 적자와 인건비·연료비 부담을 이유로 요금 조정을 검토합니다.","요금 인상은 환승 할인, 청소년·경로 할인 같은 제도와 함께 결정되는 경우가 많습니다.","요금이 오르면 승객은 이동 수단을 바꾸거나 횟수를 줄이는 식으로 반응합니다."],"why":"한 번 오른 요금은 내려오기 어렵습니다.","src":["국토교통부 대중교통 안내","각 지자체 대중교통 정책 발표"],"q":"대중교통 요금이 오른다면 당신은?","opts":["그래도 계속 탄다","가까운 거리는 걷는다","자가용·자전거로 바꾼다","이동 자체를 줄인다"],"dist":{"age":[45,21,24,10],"region":[47,25,14,14],"school":[25,29,27,19]},"n":{"age":204,"region":84,"school":18}},{"title":"스마트폰에 붙은 AI, 쓸까 말까","sum":["휴대폰 제조사들이 통화 요약, 사진 편집, 번역 같은 기능을 기본 탑재로 늘리고 있습니다.","일부 기능은 기기 안에서 처리되고, 일부는 서버로 보내 처리해 개인정보 설정을 확인해야 합니다.","익숙해지면 편하지만, 어디까지 맡길지는 사용자가 정하는 문제입니다."],"why":"편리함과 내 정보가 오가는 길은 함께 봐야 합니다.","src":["각 제조사 기능 안내","개인정보보호위원회 안내"],"q":"스마트폰 AI 기능, 당신은?","opts":["자주 쓴다","써 봤지만 잘 안 쓴다","기능이 있는지도 모른다","개인정보가 걱정돼 안 쓴다"],"dist":{"age":[23,30,24,23],"region":[28,29,23,20],"school":[23,41,29,7]},"n":{"age":341,"region":84,"school":33}}]},{"date":"2026-12-04","label":"12월 4일 금요일","items":[{"title":"전세 계약 전, 서류 한 장이 지켜 주는 것","sum":["전세사기는 보증금을 돌려받지 못하는 피해로 이어져, 계약 전 권리관계 확인이 가장 중요합니다.","등기부등본과 국세·지방세 완납 증명, 보증보험 가입 가능 여부를 함께 확인하도록 권고됩니다.","정부와 지자체는 피해자 지원 창구를 운영하고 있습니다."],"why":"계약서에 도장을 찍기 전 확인이 가장 싸게 드는 보험입니다.","src":["국토교통부 전세사기 예방 안내","대법원 인터넷등기소 안내"],"q":"집을 구할 때 가장 먼저 확인하는 것은?","opts":["등기부등본","집주인·중개인 신뢰","보증보험 가입 가능 여부","주변 시세"],"dist":{"age":[38,19,27,16],"region":[39,21,24,16],"school":[39,38,18,5]},"n":{"age":236,"region":72,"school":18}},{"title":"반려동물과 사는 집, 달라지는 것들","sum":["반려동물 양육 가구가 늘면서 동물등록, 목줄·입마개, 배설물 처리 같은 기본 수칙이 강조됩니다.","아파트 등 공동주택에서는 관리 규약에 따라 반려동물 관련 조항이 다를 수 있습니다.","동물병원 진료비와 보험은 지역·병원마다 차이가 커 비교가 필요합니다."],"why":"이웃과 함께 사는 문제라, 규칙을 알수록 분쟁이 줄어듭니다.","src":["농림축산식품부 동물복지 안내","각 지자체 동물등록 안내"],"q":"반려동물, 당신의 생각은?","opts":["지금 함께 산다","언젠가 키우고 싶다","좋아하지만 키울 형편은 아니다","키우지 않는 편이 좋다"],"dist":{"age":[20,20,36,24],"region":[20,20,38,22],"school":[36,33,24,7]},"n":{"age":341,"region":84,"school":33}},{"title":"겨울 운동, 준비 운동이 더 중요한 이유","sum":["추운 날씨에는 근육과 관절이 굳어 있어 준비 운동 없이 바로 뛰면 부상 위험이 커집니다.","실내 운동으로 바꾸거나 시간을 줄이되, 매일 조금씩 하는 편이 오래 간다는 안내가 많습니다.","만성질환이 있다면 운동 전후 혈압과 컨디션을 확인하는 것이 좋습니다."],"why":"1월의 결심은 12월의 준비에서 갈립니다.","src":["질병관리청 신체활동 안내","국민건강보험 건강정보"],"q":"겨울철 당신의 운동은?","opts":["실내에서 규칙적으로 한다","날 좋을 때만 밖에서 한다","겨울엔 거의 안 한다","일하면서 움직이는 것으로 충분하다"],"dist":{"age":[30,19,31,20],"region":[33,23,20,24],"school":[26,28,22,24]},"n":{"age":236,"region":126,"school":18}}]},{"date":"2026-12-03","label":"12월 3일 목요일","items":[{"title":"커피 한 잔의 가격, 어디까지 오를까","sum":["원두·우유·임대료·인건비가 함께 오르면 카페 가격은 단계적으로 조정됩니다.","소비자는 가격보다 양과 혜택을 비교하며, 텀블러 할인이나 구독형 할인을 찾는 경우가 늘었습니다.","가격 표시와 원산지 표시는 매장마다 확인할 수 있습니다."],"why":"매일 마시는 한 잔은 가계부에서 가장 자주 보는 숫자입니다.","src":["한국소비자원 가격 정보","각 브랜드 가격 안내"],"q":"커피값이 오르면 당신은?","opts":["그대로 마신다","집에서 내려 마신다","값싼 곳으로 바꾼다","횟수를 줄인다"],"dist":{"age":[35,27,17,21],"region":[36,26,17,21],"school":[32,32,20,16]},"n":{"age":366,"region":103,"school":37}},{"title":"동네 도서관이 조용히 늘리는 것","sum":["공공도서관은 책 대출 외에 강좌, 열람실, 디지털 자료, 어린이 프로그램을 함께 운영합니다.","지자체 예산에 따라 운영 시간과 프로그램이 크게 달라, 가까운 도서관 안내를 확인하는 것이 빠릅니다.","겨울에는 난방이 되는 무료 공간으로도 쓰입니다."],"why":"가까운 곳에 이미 있는 자원을 모르고 지나치기 쉽습니다.","src":["문화체육관광부 도서관 정책","각 지자체 도서관 안내"],"q":"도서관, 최근에 가 보셨나요?","opts":["한 달에 한 번 이상 간다","가끔 간다","몇 년째 안 갔다","근처에 있는지도 모른다"],"dist":{"age":[25,27,28,20],"region":[20,24,31,25],"school":[15,20,39,26]},"n":{"age":341,"region":84,"school":18}},{"title":"잠이 부족하면 다음 날 달라지는 것","sum":["수면이 부족하면 집중력과 판단이 흐려지고, 식욕 조절도 어려워질 수 있습니다.","전문가들은 일정한 시간에 자고 일어나기, 잠들기 전 화면 줄이기를 먼저 권합니다.","코골이·불면이 오래 이어지면 진료를 받아 보는 것이 좋습니다."],"why":"잠은 남는 시간이 아니라 몸이 회복하는 시간입니다.","src":["질병관리청 수면 건강 정보","국민건강보험 건강정보"],"q":"요즘 당신의 잠은?","opts":["잘 자는 편이다","자다 자주 깬다","잠들기가 어렵다","자고 나도 피곤하다"],"dist":{"age":[29,19,22,30],"region":[32,16,23,29],"school":[25,34,23,18]},"n":{"age":341,"region":118,"school":27}}]},{"date":"2026-12-02","label":"12월 2일 수요일","items":[{"title":"전기차 보조금, 내년 조건이 달라진다면","sum":["정부와 지자체는 매년 전기차 보조금 규모와 조건을 다시 정합니다.","차량 가격, 주행거리, 충전 방식, 지역에 따라 지원 금액이 달라질 수 있습니다.","보조금을 받은 차는 일정 기간 의무 운행 조건이 붙는 경우가 있습니다."],"why":"차를 바꿀 시점을 정하는 데 조건 한 줄이 큰 차이를 만듭니다.","src":["환경부 무공해차 통합누리집","각 지자체 보조금 공고"],"q":"전기차, 당신의 다음 차로?","opts":["이미 전기차를 탄다","다음 차는 전기차로 바꿀 생각","하이브리드가 현실적","당분간 휘발유·경유차"],"dist":{"age":[18,25,29,28],"region":[4,37,36,23],"school":[12,25,31,32]},"n":{"age":312,"region":72,"school":33}},{"title":"12월 교육비, 학원 말고도 새는 곳","sum":["학원비 외에 교재비, 체험학습, 방과후 프로그램, 시험 응시료가 12월에 몰리는 경우가 많습니다.","교육비는 세액공제 대상 여부가 항목마다 달라, 홈택스 자료로 한 번에 확인할 수 있습니다.","가계부를 쓰는 가정은 연말에 항목별로 정리해 두면 다음 해 계획이 쉬워집니다."],"why":"한 해를 마무리할 때 새는 돈이 가장 잘 보입니다.","src":["국세청 교육비 세액공제 안내","교육부 학부모 지원 안내"],"q":"교육비, 가장 부담이 큰 항목은?","opts":["학원·과외비","교재·준비물","체험·캠프","해당 없다"],"dist":{"age":[36,24,21,19],"region":[35,17,13,35],"school":[30,27,16,27]},"n":{"age":258,"region":72,"school":21}},{"title":"장보기, 온라인과 매장 사이에서","sum":["온라인 신선식품 배송이 늘면서 매장은 가까운 거리와 직접 고르는 장점을 앞세웁니다.","가격은 상품과 시기에 따라 달라, 한쪽이 늘 싸다고 말하기 어렵습니다.","배송비와 최소 주문 금액을 합쳐 비교하는 것이 실제 지출에 가깝습니다."],"why":"매주 반복하는 일이라 방식만 바꿔도 한 달 지출이 달라집니다.","src":["한국소비자원 장보기 안내","각 유통사 안내"],"q":"요즘 장은 주로 어디서?","opts":["동네 마트·시장","대형마트","온라인 새벽배송","골고루 섞어서"],"dist":{"age":[34,26,25,15],"region":[34,23,31,12],"school":[25,23,26,26]},"n":{"age":204,"region":72,"school":27}}]},{"date":"2026-12-01","label":"12월 1일 화요일","items":[{"title":"12월인데 비가 온다, 겨울 날씨가 달라진 이유","sum":["겨울철에도 기온이 오르면 눈 대신 비가 오고, 한파와 이상 고온이 번갈아 나타날 수 있습니다.","기상청은 단기 예보와 함께 주간·월간 전망을 나눠 발표합니다.","농가와 야외 사업장은 날씨 변화에 따라 일정을 조정하곤 합니다."],"why":"계절의 규칙이 흔들리면 준비도 같이 달라져야 합니다.","src":["기상청 기후정보","기상청 단기·중기 예보"],"q":"요즘 겨울 날씨, 어떻게 느끼시나요?","opts":["예전과 많이 달라졌다","조금 다른 것 같다","원래 이런 편이다","잘 모르겠다"],"dist":{"age":[45,30,15,10],"region":[54,23,16,7],"school":[37,37,19,7]},"n":{"age":287,"region":72,"school":37}},{"title":"운전대를 놓는 시점, 어떻게 정할까","sum":["고령 운전자는 시력·반응 속도·야간 운전에서 개인차가 커, 나이만으로 판단하기 어렵습니다.","면허 갱신 때 인지능력 검사와 조건부 면허 제도가 운영되고 있습니다.","대중교통이 부족한 지역에서는 운전이 곧 이동권이라 대안이 함께 필요합니다."],"why":"안전과 이동권 사이에서 정답은 사람마다 다릅니다.","src":["도로교통공단 안내","경찰청 운전면허 안내"],"q":"고령 운전, 당신의 생각은?","opts":["스스로 판단해 그만두는 게 맞다","가족이 함께 정해야 한다","검사로 정하는 게 공정하다","아직 생각해 본 적 없다"],"dist":{"age":[40,25,22,13],"region":[40,24,25,11],"school":[36,25,20,19]},"n":{"age":287,"region":91,"school":18}},{"title":"겨울 여행, 즐거움과 안전 사이","sum":["겨울 여행은 눈길·빙판길 이동과 한파에 대비가 필요합니다.","숙소와 교통편은 취소 규정을 먼저 확인하는 것이 안전합니다.","짧은 국내 여행도 날씨에 따라 일정이 크게 흔들립니다."],"why":"준비한 만큼 덜 다치고 더 즐겁습니다.","src":["한국관광공사 안전 여행 안내","기상청 예보"],"q":"이번 겨울, 여행 계획은?","opts":["이미 예약했다","생각 중이다","집에서 쉬는 쪽","일 때문에 못 간다"],"dist":{"age":[20,29,32,19],"region":[25,27,36,12],"school":[5,26,35,34]},"n":{"age":341,"region":84,"school":33}}]},{"date":"2026-11-30","label":"11월 30일 월요일","items":[{"title":"골목 가게가 버티는 방법","sum":["소상공인은 임대료·인건비·배달 수수료 같은 고정비 부담을 가장 큰 어려움으로 꼽습니다.","지자체와 정부는 소상공인 지원금, 컨설팅, 공동 물류 같은 사업을 운영합니다.","단골과의 관계, 동네 사람들의 소비가 매출을 지키는 힘이 되기도 합니다."],"why":"동네에서 한 번의 소비가 한 가게의 한 달을 바꿉니다.","src":["소상공인시장진흥공단 안내","중소벤처기업부 정책 안내"],"q":"동네 가게를 위해 당신이 하는 일은?","opts":["가능하면 단골 가게를 쓴다","가끔 이용한다","가격·편의가 우선이다","잘 모르겠다"],"dist":{"age":[40,31,19,10],"region":[41,23,31,5],"school":[52,20,8,20]},"n":{"age":204,"region":126,"school":27}},{"title":"연말 건강검진, 미룬 사람이 확인할 것","sum":["국가건강검진은 출생연도에 따라 올해 대상 여부가 정해집니다.","검진을 미루면 다음 해로 넘어가 대상이 바뀔 수 있어 예약 가능 기간을 확인해야 합니다.","검진 결과는 생활습관을 바꾸는 계기로 쓰도록 권고됩니다."],"why":"한 해 미룬 검진은 한 해 늦은 발견이 됩니다.","src":["국민건강보험공단 건강검진 안내","질병관리청 국가건강정보포털"],"q":"올해 건강검진, 하셨나요?","opts":["올해 다녀왔다","예약해 두었다","아직 못 했다","해당 없다"],"dist":{"age":[39,15,31,15],"region":[50,8,28,14],"school":[52,7,20,21]},"n":{"age":312,"region":103,"school":33}},{"title":"하루에 얼마나 걸어야 할까","sum":["걷기는 준비물 없이 시작할 수 있는 가장 흔한 운동입니다.","전문가들은 한 번에 몰아서보다 하루 동안 조금씩 자주 걷는 편을 권합니다.","무리한 목표보다 이틀에 한 번도 꾸준한 쪽이 오래 간다는 안내가 많습니다."],"why":"기록이 쌓이면 몸이 먼저 알아차립니다.","src":["질병관리청 신체활동 안내","국민건강보험 걷기 안내"],"q":"요즘 하루 평균 걸음은?","opts":["1만 보 이상","6천~1만 보","3천~6천 보","그보다 적다"],"dist":{"age":[16,22,35,27],"region":[12,27,29,32],"school":[24,12,26,38]},"n":{"age":287,"region":126,"school":33}}]}],"built":"2026-12-06"};
+const KEY = 'm3.';
+const AXES = [
+  {k:'age',    name:'나이대',  lbl:'우리 나이대'},
+  {k:'region', name:'지역',    lbl:'우리 지역'},
+  {k:'school', name:'동창',    lbl:'우리 동창'}
+];
+
+const $ = (id) => document.getElementById(id);
+const last = DATA.days[DATA.days.length - 1];
+const todayDate = last.date;
+let view = {name:'today'};
+let pending = null;
+
+function ls(k, v){
+  try{
+    if (v === undefined) return localStorage.getItem(KEY + k);
+    localStorage.setItem(KEY + k, v);
+  }catch(e){ return null; }
+}
+function lsDel(k){ try{ localStorage.removeItem(KEY + k); }catch(e){} }
+function profile(){ return {
+  age: ls('profile.age') || '',
+  region: ls('profile.region') || '',
+  school: ls('profile.school') || ''
+}; }
+function answerOf(date, i){ const v = ls('answer.' + date + '.' + i); return v === null ? null : parseInt(v, 10); }
+function answeredCount(date){
+  const d = DATA.days.find(x => x.date === date);
+  return d ? d.items.filter((_, i) => answerOf(date, i) !== null).length : 0;
+}
+function curDate(){ return view.date || todayDate; }
+function dayOf(date){ return DATA.days.find(d => d.date === date); }
+function axisName(axis){
+  const p = profile();
+  if (axis.k === 'age')    return p.age ? p.age : axis.lbl;
+  if (axis.k === 'region') return p.region ? p.region : axis.lbl;
+  return p.school ? p.school + ' 동창' : axis.lbl;
+}
+function streak(){
+  let s = 0;
+  const idx = DATA.days.findIndex(d => d.date === todayDate);
+  for (let i = idx; i >= 0; i--){
+    const d = DATA.days[i];
+    const n = answeredCount(d.date);
+    if (n === 3) s++;
+    else if (i === idx) continue;   // 오늘 아직 안 했으면 어제부터 센다
+    else break;
+  }
+  return s;
+}
+function esc(s){ return String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+function fmtDate(kr){
+  const [y, m, d] = kr.split('-');
+  return y + '년 ' + (+m) + '월 ' + (+d) + '일';
+}
+function wd(kr){
+  const w = ['일','월','화','수','목','금','토'][new Date(kr + 'T00:00:00').getDay()];
+  return w + '요일';
+}
+function toast(msg){
+  const t = $('toast'); t.textContent = msg; t.classList.add('on');
+  clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove('on'), 1800);
+}
+function closeSheet(){
+  $('sheet').hidden = true; ls('onboarded', '1'); render();
+}
+
+/* ---- render ---- */
+function render(){
+  updateMast();
+  if (view.name === 'today') return renderToday();
+  if (view.name === 'q')     return renderQuestion();
+  if (view.name === 'result')return renderResult();
+  if (view.name === 'past')  return renderPast();
+  if (view.name === 'settings') return renderSettings();
+  if (view.name === 'privacy')  return renderPrivacy();
+}
+function updateMast(){
+  const date = view.date || todayDate;
+  $('mastDate').textContent = (+date.slice(5,7)) + '월 ' + (+date.slice(8,10)) + '일 ' + wd(date);
+  const n = answeredCount(date);
+  $('progTxt').textContent = n + '/3';
+  $('progFill').style.width = (n / 3 * 100) + '%';
+  ['navToday','navPast','navSet'].forEach(id => $(id).removeAttribute('aria-current'));
+  if (view.name === 'today') $('navToday').setAttribute('aria-current','page');
+  if (view.name === 'past' || view.name === 'result') $('navPast').setAttribute('aria-current','page');
+  if (view.name === 'settings' || view.name === 'privacy') $('navSet').setAttribute('aria-current','page');
+}
+function cardHTML(item, i, date){
+  const a = answerOf(date, i);
+  return '<button class="card" onclick="openQ(\'' + date + '\',' + i + ')">' +
+    '<div class="card-top"><span class="num">' + (i+1) + '</span>' +
+    (a !== null ? '<span class="done-tag">답함</span>' : '') +
+    '<span class="meta" style="margin:0 0 0 auto">약 1분 · 출처 ' + item.src.length + '건</span></div>' +
+    '<h3>' + esc(item.title) + '</h3>' +
+    '<div class="sum">' + item.sum.slice(0, 1).map(s => '<span>' + esc(s) + '</span>').join('') + '</div>' +
+    '<div class="meta">' + (a !== null ? '내 답: ' + esc(item.opts[a]) : '눌러서 읽고 답하기 →') + '</div></button>';
+}
+function renderToday(){
+  const day = dayOf(todayDate);
+  const n = answeredCount(todayDate);
+  const later = new Date(todayDate + 'T00:00:00');
+  const today = new Date(); today.setHours(0,0,0,0);
+  const stale = today > later;
+  let h = '';
+  h += '<div class="kicker">오늘의 세 문항</div>';
+  h += '<div class="lede">' + fmtDate(todayDate) + ' ' + wd(todayDate) + ' · 3분이면 끝납니다' +
+       (stale ? ' · 지금은 ' + (+todayDate.slice(5,7)) + '월 ' + (+todayDate.slice(8,10)) + '일 자 예시 문항입니다' : '') + '</div>';
+  if (n === 3){
+    h += '<div class="notice" style="margin:0 0 14px"><b>오늘 3문항을 모두 마쳤습니다.</b> 연속 ' + streak() +
+         '일째입니다. 내일 아침에 새 문항이 열립니다.</div>';
+  }
+  day.items.forEach((it, i) => { h += cardHTML(it, i, todayDate); });
+  h += '<div class="rule"></div>';
+  h += '<div class="legal"><p>정치·선거 관련 문항은 다루지 않습니다.</p>' +
+       '<p>결과는 참고용 표본이며 여론조사가 아닙니다. 분포는 실제 집계가 아닌 <b>샘플 데이터</b>입니다.</p>' +
+       '<p>답과 설정은 이 기기에만 저장되며 서버로 보내지 않습니다. <a href="#" onclick="go(\'privacy\');return false">개인정보처리방침</a></p></div>';
+  $('screen').innerHTML = h;
+}
+function renderQuestion(){
+  const item = dayOf(view.date).items[view.i];
+  const a = answerOf(view.date, view.i);
+  const sel = view.sel;
+  let h = '<div class="qhead"><button class="back" onclick="go(\'' + (view.from || 'today') + '\')">← 오늘</button>' +
+          '<span class="meta" style="margin:0">' + (view.i+1) + ' / 3 · ' + fmtDate(view.date) + '</span></div>';
+  h += '<div class="qtitle">' + esc(item.title) + '</div>';
+  h += '<div class="qsum">' + item.sum.map(s => '<p>' + esc(s) + '</p>').join('') + '</div>';
+  h += '<div class="why-box"><b>왜 중요한가</b>' + esc(item.why) + '</div>';
+  h += '<div class="meta">출처: ' + item.src.map(esc).join(' · ') + ' <span style="color:var(--muted)">(표기는 예시)</span></div>';
+  h += '<div class="ask">' + esc(item.q) + '</div>';
+  item.opts.forEach((o, i) => {
+    h += '<button class="opt" aria-pressed="' + (sel === i ? 'true' : 'false') + '" onclick="pick(' + i + ')">' +
+      '<span class="mk">' + (sel === i ? '✓' : '') + '</span><span>' + esc(o) + '</span></button>';
+  });
+  h += '<div class="lock"><span>🔒</span><span>답하기 전에는 결과를 볼 수 없습니다. 답을 고르면 우리 나이대·지역·동창의 분포가 열립니다.</span></div>';
+  if (a !== null){
+    h += '<button class="cta" onclick="openResult(\'' + view.date + '\',' + view.i + ')">이미 답한 문항 · 결과 보기</button>';
+  } else {
+    h += '<button class="cta" id="submit" ' + (sel === undefined ? 'disabled' : '') + ' onclick="submitAnswer()">답하고 결과 보기</button>';
+  }
+  h += '<div class="legal" style="margin-top:14px"><p>이슈 요약과 분포는 편집·샘플 예시입니다.</p></div>';
+  $('screen').innerHTML = h;
+  window.scrollTo(0, 0);
+}
+function pick(i){ view.sel = i; renderQuestion(); }
+function submitAnswer(){
+  if (view.sel === undefined) return;
+  ls('answer.' + view.date + '.' + view.i, String(view.sel));
+  const before = answeredCount(view.date);
+  view.sel = undefined;
+  openResult(view.date, view.i);
+  if (before < 3 && answeredCount(view.date) === 3) toast('오늘의 3문항을 모두 마쳤습니다');
+}
+function openQ(date, i){
+  const from = view.name === 'past' ? 'past' : 'today';
+  view = {name:'q', date, i, from, sel:undefined};
+  render();
+}
+function openResult(date, i){ view = {name:'result', date, i, from: view.from}; render(); window.scrollTo(0,0); }
+function barRow(item, axisIdx, oi, mine){
+  const axis = AXES[axisIdx];
+  const pct = item.dist[axis.k][oi];
+  return '<div class="row' + (mine ? ' mine-row' : '') + '">' +
+    '<div class="lab">' + (mine ? '✓ ' : '') + esc(item.opts[oi]) + '</div>' +
+    '<div class="pct">' + pct + '%</div>' +
+    '<div class="bar"><i style="width:' + pct + '%"></i></div></div>';
+}
+function renderResult(){
+  const item = dayOf(view.date).items[view.i];
+  const a = answerOf(view.date, view.i);
+  if (a === null){ view.name = 'q'; view.sel = undefined; return renderQuestion(); }
+  const back = view.from === 'past' ? 'past' : 'today';
+  const backLabel = back === 'past' ? '← 지난 문항' : '← 오늘';
+  let h = '<div class="qhead"><button class="back" onclick="go(\'' + back + '\')">' + backLabel + '</button>' +
+          '<span class="meta" style="margin:0">' + fmtDate(view.date) + ' · ' + (view.i+1) + '번</span></div>';
+  h += '<div class="res-top"><div class="res-k">결과가 열렸습니다</div>' +
+       '<div class="res-h">' + esc(item.q) + '</div>' +
+       '<div class="mine">내 답 · ' + esc(item.opts[a]) + '</div></div>';
+  AXES.forEach((axis, ai) => {
+    h += '<div class="axis"><div class="axis-h"><b>' + esc(axisName(axis)) + '</b>' +
+         '<span>샘플 ' + item.n[axis.k] + '명 중</span></div>';
+    item.opts.forEach((o, oi) => { h += barRow(item, ai, oi, oi === a); });
+    h += '</div>';
+  });
+  const next = view.i < 2 ? '<button class="cta" onclick="openQ(\'' + view.date + '\',' + (view.i + 1) + ')">다음 문항으로</button>'
+                          : '<button class="cta ghost" onclick="go(\'today\')">오늘 화면으로</button>';
+  h += next;
+  h += '<div class="notice"><b>지금 보이는 분포는 실제 사용자 집계가 아니라 샘플 데이터입니다.</b> ' +
+       '응답자 수도 예시이며, 실제 서비스에서 이 자리에 실제 참여자 수가 표시됩니다. ' +
+       '결과는 참고용 표본이며 여론조사가 아닙니다.</div>';
+  h += '<div class="legal" style="margin-top:12px"><p>' + esc(item.src.join(' · ')) + ' (출처 표기는 예시)</p>' +
+       '<p><a href="#" onclick="openQ(\'' + view.date + '\',' + view.i + ');return false">이슈 다시 읽기</a></p></div>';
+  $('screen').innerHTML = h;
+}
+function renderPast(){
+  let h = '<div class="kicker">지난 문항</div><div class="lede">최근 7일 · 내가 고른 답과 그날의 분포</div>';
+  DATA.days.slice().reverse().forEach(d => {
+    const n = answeredCount(d.date);
+    h += '<button class="day" onclick="openQ(\'' + d.date + '\',0)">' +
+      '<div class="day-h">' + (+d.date.slice(5,7)) + '월 ' + (+d.date.slice(8,10)) + '일 ' + wd(d.date) +
+      '<span>' + n + '/3 답함</span></div>';
+    d.items.forEach((it, i) => {
+      const a = answerOf(d.date, i);
+      h += '<div class="day-row' + (a !== null ? ' done' : '') + '"><i>' + (i+1) + '</i><span>' + esc(it.title) + '</span>' +
+           (a !== null ? '<b>✓</b>' : '<b style="color:var(--muted)">·</b>') + '</div>';
+    });
+    h += '</button>';
+  });
+  h += '<div class="legal" style="margin-top:6px"><p>지난 문항의 분포도 같은 샘플 데이터입니다. 실제 서비스에서는 그날의 실제 참여 결과가 남습니다.</p></div>';
+  $('screen').innerHTML = h;
+}
+function renderSettings(){
+  const p = profile();
+  const ages = ['', '20대', '30대', '40대', '50대', '60대', '70대 이상'];
+  let h = '<div class="kicker">설정</div><div class="lede">모두 선택 사항입니다. 비워 두면 분포 이름이 “우리 나이대 · 우리 지역 · 우리 동창”으로만 표시됩니다.</div>';
+  h += '<div class="stat"><div><b>' + answeredCount(todayDate) + '/3</b><span>오늘 답한 문항</span></div>' +
+       '<div><b>' + streak() + '</b><span>연속 참여일</span></div></div>';
+  h += '<div class="sect-h">나의 축</div>';
+  h += '<div class="field"><label for="fAge">나이대</label><select id="fAge">' +
+       ages.map(a => '<option value="' + a + '"' + (p.age === a ? ' selected' : '') + '>' + (a || '선택 안 함') + '</option>').join('') +
+       '</select></div>';
+  h += '<div class="field"><label for="fRegion">지역</label><input id="fRegion" type="text" value="' + esc(p.region) + '" placeholder="예: 전북 전주시">' +
+       '<div class="hint">시·군 단위로 적으면 “우리 지역” 분포 이름이 됩니다.</div></div>';
+  h += '<div class="field"><label for="fSchool">학교(동창)</label><input id="fSchool" type="text" value="' + esc(p.school) + '" placeholder="예: ○○초등학교">' +
+       '<div class="hint">졸업한 학교 이름만 기기에 저장합니다. 실명 인맥을 만들지 않습니다.</div></div>';
+  h += '<button class="cta" onclick="saveProfile()">저장하기</button>';
+  h += '<div class="sect-h">앱 정보</div>';
+  h += '<div class="legal"><p>버전 1.0 · 2026년 12월 · 비공개 베타</p>' +
+       '<p>이슈 요약은 편집 예시이고, 분포는 실제 집계가 아닌 샘플 데이터입니다.</p>' +
+       '<p>오프라인에서도 열립니다. 새 문항은 앱을 새로 열 때 갱신됩니다.</p>' +
+       '<p><a href="#" onclick="go(\'privacy\');return false">개인정보처리방침</a></p></div>';
+  h += '<div class="sect-h">데이터</div>';
+  h += '<button class="cta ghost" onclick="document.getElementById(\'resetSheet\').hidden=false">내 답·설정 초기화</button>';
+  h += '<div class="legal" style="margin-top:14px"><p>정치·선거 관련 문항은 다루지 않습니다. 결과는 참고용 표본이며 여론조사가 아닙니다.</p></div>';
+  $('screen').innerHTML = h;
+  window.scrollTo(0,0);
+}
+function saveProfile(){
+  const a = $('fAge').value.trim(), r = $('fRegion').value.trim(), s = $('fSchool').value.trim();
+  if (a) ls('profile.age', a); else lsDel('profile.age');
+  if (r) ls('profile.region', r); else lsDel('profile.region');
+  if (s) ls('profile.school', s); else lsDel('profile.school');
+  toast('저장했습니다'); render();
+}
+function doReset(){
+  const kill = [];
+  try{
+    for (let i = 0; i < localStorage.length; i++){
+      const k = localStorage.key(i);
+      if (k && k.indexOf(KEY) === 0) kill.push(k);
+    }
+    kill.forEach(k => localStorage.removeItem(k));
+  }catch(e){}
+  $('resetSheet').hidden = true;
+  view = {name:'today'};
+  $('sheet').hidden = false;
+  render();
+  toast('모두 지웠습니다');
+}
+function renderPrivacy(){
+  let h = '<div class="qhead"><button class="back" onclick="go(\'settings\')">← 설정</button></div>';
+  h += '<div class="kicker">개인정보처리방침</div>';
+  h += '<div class="sect-h" style="margin-top:10px">무엇을 저장하나요</div>';
+  h += '<div class="legal" style="font-size:13.5px;color:var(--ink2)">' +
+       '<p>나이대·지역·학교 이름(모두 선택), 문항별 답, 연속 참여 기록을 <b>이 기기의 브라우저 저장소(localStorage)</b>에만 저장합니다.</p>' +
+       '<p>서버로 보내지 않고, 계정도 만들지 않으며, 이름·전화번호·주민등록번호·위치를 수집하지 않습니다.</p></div>';
+  h += '<div class="sect-h">얼마나 보관하나요</div>';
+  h += '<div class="legal" style="font-size:13.5px;color:var(--ink2)"><p>지우고 싶을 때까지 기기에 남습니다. 설정 → “내 답·설정 초기화”를 누르면 즉시 모두 삭제됩니다. 앱을 삭제하거나 브라우저 저장소를 지워도 함께 사라집니다.</p></div>';
+  h += '<div class="sect-h">분포는 어떻게 계산되나요</div>';
+  h += '<div class="legal" style="font-size:13.5px;color:var(--ink2)"><p>지금 버전의 분포는 실제 이용자 집계가 아니라 <b>샘플 데이터</b>입니다. 정식 서비스에서는 기기에 저장된 답을 모아 집계하며, 그때도 확률 표본이 아니므로 오차범위를 표시하지 않고 “참여자 N명 중 X%”로만 씁니다.</p></div>';
+  h += '<div class="sect-h">다루지 않는 것</div>';
+  h += '<div class="legal" style="font-size:13.5px;color:var(--ink2)"><p>정치·선거·정당·후보 관련 문항은 다루지 않습니다. 결과는 참고용 표본이며 여론조사가 아닙니다.</p></div>';
+  $('screen').innerHTML = h;
+  window.scrollTo(0,0);
+}
+function go(name){
+  view = {name};
+  render();
+  window.scrollTo(0,0);
+}
+
+/* ---- start ---- */
+(function(){
+  const q = new URLSearchParams(location.search);
+  if (q.get('screen') === 'result' || q.get('screen') === 'question') { /* 테스트용 진입 */ }
+  render();
+  if (!ls('onboarded')) $('sheet').hidden = false;
+  if ('serviceWorker' in navigator && location.protocol === 'https:'){
+    navigator.serviceWorker.register('sw.js').catch(() => {});
+  }
+})();
+</script>
+</body>
+</html>
