@@ -567,7 +567,7 @@ function updateMast(){
   $('progTxt').textContent = n + '/3';
   $('progFill').style.width = (n / 3 * 100) + '%';
   ['navToday','navPast','navSet'].forEach(id => $(id).removeAttribute('aria-current'));
-  if (view.name === 'today' || view.name === 'q') $('navToday').setAttribute('aria-current','page');
+  if (view.name === 'today' || view.name === 'q' || view.name === 'result') $('navToday').setAttribute('aria-current','page');
   if (view.name === 'past') $('navPast').setAttribute('aria-current','page');
   if (view.name === 'settings' || view.name === 'privacy') $('navSet').setAttribute('aria-current','page');
 }
@@ -595,7 +595,7 @@ function renderToday(){
   h += '<div class="rule"></div>';
   h += '<div class="legal"><p>정치·선거 관련 문항은 다루지 않습니다.</p>' +
        '<p>결과는 참고용 표본이며 여론조사가 아닙니다. 분포는 실제 집계가 아닌 <b>샘플 데이터</b>입니다.</p>' +
-       '<p>답과 설정은 이 기기에만 저장되며 서버로 보내지 않습니다. <a href="privacy.html" onclick="go(\'privacy\');return false">개인정보처리방침</a></p></div>';
+       '<p>답과 설정은 이 기기에만 저장되며 서버로 보내지 않습니다. <a href="privacy.html" onclick="go(\'privacy\',\'today\');return false">개인정보처리방침</a></p></div>';
   $('screen').innerHTML = h;
 }
 function renderQuestion(){
@@ -711,7 +711,7 @@ function renderSettings(){
   h += '<div class="legal"><p>버전 1.0 · 2026년 12월 · 비공개 베타</p>' +
        '<p>이슈 요약은 편집 예시이고, 분포는 실제 집계가 아닌 샘플 데이터입니다.</p>' +
        '<p>오프라인에서도 열립니다. 새 문항은 앱을 새로 열 때 갱신됩니다.</p>' +
-       '<p><a href="privacy.html" onclick="go(\'privacy\');return false">개인정보처리방침</a></p></div>';
+       '<p><a href="privacy.html" onclick="go(\'privacy\',\'settings\');return false">개인정보처리방침</a></p></div>';
   h += '<div class="sect-h">데이터</div>';
   h += '<button class="cta ghost" onclick="document.getElementById(\'resetSheet\').hidden=false">내 답·설정 초기화</button>';
   h += '<div class="legal" style="margin-top:14px"><p>정치·선거 관련 문항은 다루지 않습니다. 결과는 참고용 표본이며 여론조사가 아닙니다.</p></div>';
@@ -741,7 +741,8 @@ function doReset(){
   toast('모두 지웠습니다');
 }
 function renderPrivacy(){
-  let h = '<div class="qhead"><button class="back" onclick="go(\'settings\')">← 설정</button></div>';
+  const back = view.privFrom === 'today' ? 'today' : 'settings';
+  let h = '<div class="qhead"><button class="back" onclick="go(\'' + back + '\')">← ' + (back === 'today' ? '오늘' : '설정') + '</button></div>';
   h += '<div class="kicker">개인정보처리방침</div>';
   h += '<div class="sect-h" style="margin-top:10px">무엇을 저장하나요</div>';
   h += '<div class="legal" style="font-size:13.5px;color:var(--ink2)">' +
@@ -759,8 +760,8 @@ function renderPrivacy(){
   $('screen').innerHTML = h;
   window.scrollTo(0,0);
 }
-function go(name){
-  view = {name};
+function go(name, privFrom){
+  view = {name, privFrom};
   render();
   window.scrollTo(0,0);
 }
