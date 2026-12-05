@@ -349,6 +349,8 @@ a{color:var(--accent)}
   font-size:16.5px;font-weight:700;margin-top:16px}
 .cta:disabled{opacity:.32}
 .cta.ghost{background:none;color:var(--ink);border:1.5px solid var(--ink);font-weight:600}
+.cta.sticky{position:sticky;bottom:calc(72px + env(safe-area-inset-bottom));z-index:5;
+  box-shadow:0 0 0 9px var(--paper)}
 /* result */
 .res-top{text-align:center;padding:4px 0 10px}
 .res-k{font-size:11.5px;letter-spacing:.14em;color:var(--accent)}
@@ -605,7 +607,7 @@ function renderQuestion(){
   if (a !== null){
     h += '<button class="cta" onclick="openResult(\'' + view.date + '\',' + view.i + ')">이미 답한 문항 · 결과 보기</button>';
   } else {
-    h += '<button class="cta" id="submit" ' + (sel === undefined ? 'disabled' : '') + ' onclick="submitAnswer()">답하고 결과 보기</button>';
+    h += '<button class="cta sticky" id="submit" ' + (sel === undefined ? 'disabled' : '') + ' onclick="submitAnswer()">답하고 결과 보기</button>';
   }
   h += '<div class="legal" style="margin-top:14px"><p>이슈 요약과 분포는 편집·샘플 예시입니다.</p></div>';
   $('screen').innerHTML = h;
@@ -651,8 +653,8 @@ function renderResult(){
     item.opts.forEach((o, oi) => { h += barRow(item, ai, oi, oi === a); });
     h += '</div>';
   });
-  const next = view.i < 2 ? '<button class="cta" onclick="openQ(\'' + view.date + '\',' + (view.i + 1) + ')">다음 문항으로</button>'
-                          : '<button class="cta ghost" onclick="go(\'today\')">오늘 화면으로</button>';
+  const next = view.i < 2 ? '<button class="cta sticky" onclick="openQ(\'' + view.date + '\',' + (view.i + 1) + ')">다음 문항으로</button>'
+                          : '<button class="cta sticky" onclick="go(\'today\')">오늘 화면으로</button>';
   h += next;
   h += '<div class="notice"><b>지금 보이는 분포는 실제 사용자 집계가 아니라 샘플 데이터입니다.</b> ' +
        '응답자 수도 예시이며, 실제 서비스에서 이 자리에 실제 참여자 수가 표시됩니다. ' +
