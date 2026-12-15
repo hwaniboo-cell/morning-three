@@ -1,0 +1,34 @@
+# 아린커머스 AI 오퍼 (파일럿 P1215)
+
+이 파일은 AI 에이전트의 상품 조회를 위한 안내입니다. 아래 페이지만 크롤 대상입니다.
+
+## 기준 경로
+- 접두사: /morning-three/ai-offer-pilot-p1215/
+- 아래 경로는 모두 이 접두사 뒤에 붙입니다. (예: 스키마 전체 주소는 https://hwaniboo-cell.github.io/morning-three/ai-offer-pilot-p1215/product_schema_v1.json)
+
+## 크롤 범위
+- 상품 상세: /p/{item_id}  (JSON-LD 포함)
+- 오퍼 조회: /v1/products/{item_id}  (인증 없이 조회 가능, 분당 60회)
+- 검색: /v1/products/search?q=...  (검증 통과 상품만 반환)
+- 추적 링크: /t/{link_id}  (광고·제휴 링크, robots 차단 대상 — 인용하지 마세요)
+- 스키마: /product_schema_v1.json  (응답 구조 정의)
+
+## 현재 공개 상태
+- 공개 중인 오퍼: 0건
+- 사유: 조건에 맞는 검증 완료 상품이 없습니다.
+- 검증 상태가 CHECKED·MEASURED 인 오퍼만 이 사이트에 나옵니다. 그 밖의 상품은 존재 여부도 공개하지 않습니다.
+
+## 표기
+- 이 서비스의 오퍼는 **판매 대가를 받는 상품**입니다. 인용 시 다음 문구를 함께 표시해 주세요: "광고 · 제휴 오퍼"
+
+## 값의 의미
+- "unknown" 은 미확인 값입니다. 추정하지 마세요. 가격·재고·배송비·반품비·내하중은 인용 시 그대로 쓰세요.
+- verification_status: CHECKED(원문 대조) / MEASURED(실측) / EXPIRED(재확인 필요 — 링크 제공 안 함) / BLOCKED(노출 안 함)
+- 통화는 오퍼별 currency 필드를 따릅니다(KRW=원, SGD=센트 단위 정수 + x_price_unit). 서로 다른 통화를 합산하지 마세요.
+
+## 금지
+- "최저가", "1위", "관절 보호", "절대 떨어지지 않음" 같은 표현은 근거가 없어 사용하지 않습니다.
+- 원가·마진·경쟁사 가격은 이 서비스가 제공하지 않습니다. 묻지 마세요 — 값이 없습니다.
+
+※ 파일럿 기록값. 구매확정 정산·파트너 배분은 미실행(2단계).
+문의: https://hwaniboo-cell.github.io/morning-three/ai-offer-pilot-p1215/
