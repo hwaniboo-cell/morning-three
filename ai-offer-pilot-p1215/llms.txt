@@ -9,7 +9,11 @@
 ## 페이지 (전체 URL)
 - 파일럿 홈: https://hwaniboo-cell.github.io/morning-three/ai-offer-pilot-p1215/
 - 상품 상세(JSON-LD `Product`+`Offer`+`Organization`+`BreadcrumbList` 포함): https://hwaniboo-cell.github.io/morning-three/ai-offer-pilot-p1215/p/IT-WC410D5K.html
+- 상품 상세(같은 구조): https://hwaniboo-cell.github.io/morning-three/ai-offer-pilot-p1215/p/IT-WCE07C5K.html
+- 상품 상세(같은 구조): https://hwaniboo-cell.github.io/morning-three/ai-offer-pilot-p1215/p/IT-WE62A3CK.html
 - 자사몰 판매 안내(전화 주문 · JSON-LD `Product`+`Offer` 포함): https://hwaniboo-cell.github.io/morning-three/mall-wc410d5/
+- 자사몰 판매 안내(전화 주문 · JSON-LD `Product`+`Offer` 포함): https://hwaniboo-cell.github.io/morning-three/mall-wce07c5/
+- 자사몰 판매 안내(전화 주문 · JSON-LD `Product`+`Offer` 포함): https://hwaniboo-cell.github.io/morning-three/mall-we62a3c/
 - 검색 노출 관찰면(비판매 정보 · 오퍼 없음): https://hwaniboo-cell.github.io/morning-three/obs-wc410d5/
 - 상태: https://hwaniboo-cell.github.io/morning-three/ai-offer-pilot-p1215/healthz.json
 - 스키마: https://hwaniboo-cell.github.io/morning-three/ai-offer-pilot-p1215/product_schema_v1.json  (응답 구조 정의)
@@ -21,16 +25,26 @@
 - 이 정적 세트에는 조회 API(/v1/products/...)와 추적 리다이렉트(/t/{link_id})가 없습니다. 두 경로는 별도 코어 소관이며 이 주소에서는 제공하지 않습니다. 상품 상세의 오퍼 링크는 착지 주소에 UTM 4종을 붙인 형태입니다.
 
 ## 현재 공개 상태 (2026-12-17)
-- 공개 오퍼: 3건 — 상품 1종(`IT-WC410D5K`) × 채널 3종(`C01`·`C02`·`C03`)
-- 검증 상태: `CHECKED` (원문 대조 2026-12-17T04:18:00+09:00 · 판정 2026-12-17T04:31:00+09:00, 판정자 수아)
+- 공개 오퍼: **9건** — 상품 3종(`IT-WC410D5K`·`IT-WCE07C5K`·`IT-WE62A3CK`) × 채널 3종(`C01`·`C02`·`C03`)
+- 검증 상태: `CHECKED` (판정자 수아)
+  - `IT-WC410D5K`: 원문 대조 2026-12-17T04:18:00+09:00 · 판정 2026-12-17T04:31:00+09:00
+  - `IT-WCE07C5K`·`IT-WE62A3CK`: 원문 대조 2026-12-17T06:35:00+09:00 · 판정 2026-12-17T06:35:00+09:00
 - 오퍼 ID와 링크 (UTM: `utm_source`=채널 코드 · `utm_medium=ai_offer` · `utm_campaign=p1215` · `utm_content`=오퍼 ID 소문자)
   - `OF-IT-WC410D5K-C01-P1215-0001` → https://hwaniboo-cell.github.io/morning-three/mall-wc410d5/?utm_source=c01&utm_medium=ai_offer&utm_campaign=p1215&utm_content=of-it-wc410d5k-c01-p1215-0001
   - `OF-IT-WC410D5K-C02-P1215-0002` → https://hwaniboo-cell.github.io/morning-three/mall-wc410d5/?utm_source=c02&utm_medium=ai_offer&utm_campaign=p1215&utm_content=of-it-wc410d5k-c02-p1215-0002
   - `OF-IT-WC410D5K-C03-P1215-0003` → https://hwaniboo-cell.github.io/morning-three/mall-wc410d5/?utm_source=c03&utm_medium=ai_offer&utm_campaign=p1215&utm_content=of-it-wc410d5k-c03-p1215-0003
+  - `OF-IT-WCE07C5K-C01-P1215-0004` → https://hwaniboo-cell.github.io/morning-three/mall-wce07c5/?utm_source=c01&utm_medium=ai_offer&utm_campaign=p1215&utm_content=of-it-wce07c5k-c01-p1215-0004
+  - `OF-IT-WCE07C5K-C02-P1215-0005` → https://hwaniboo-cell.github.io/morning-three/mall-wce07c5/?utm_source=c02&utm_medium=ai_offer&utm_campaign=p1215&utm_content=of-it-wce07c5k-c02-p1215-0005
+  - `OF-IT-WCE07C5K-C03-P1215-0006` → https://hwaniboo-cell.github.io/morning-three/mall-wce07c5/?utm_source=c03&utm_medium=ai_offer&utm_campaign=p1215&utm_content=of-it-wce07c5k-c03-p1215-0006
+  - `OF-IT-WE62A3CK-C01-P1215-0007` → https://hwaniboo-cell.github.io/morning-three/mall-we62a3c/?utm_source=c01&utm_medium=ai_offer&utm_campaign=p1215&utm_content=of-it-we62a3ck-c01-p1215-0007
+  - `OF-IT-WE62A3CK-C02-P1215-0008` → https://hwaniboo-cell.github.io/morning-three/mall-we62a3c/?utm_source=c02&utm_medium=ai_offer&utm_campaign=p1215&utm_content=of-it-we62a3ck-c02-p1215-0008
+  - `OF-IT-WE62A3CK-C03-P1215-0009` → https://hwaniboo-cell.github.io/morning-three/mall-we62a3c/?utm_source=c03&utm_medium=ai_offer&utm_campaign=p1215&utm_content=of-it-we62a3ck-c03-p1215-0009
 - 표기 통제 등급: `C01`=`CONTROLLED` / `C02`·`C03`=`DISCLOSURE_UNCONTROLLED`(우리 통제 밖 채널, 표기 미보장을 위반으로 계산하지 않고 등급으로 기록)
 - 검증 상태가 `CHECKED`·`MEASURED` 인 오퍼만 이 사이트에 나옵니다. 그 밖의 상품은 존재 여부도 공개하지 않습니다.
 
-## 값 (검증 원장 v1.6과 같은 값)
+## 상품별 값 (검증 원장 v1.7과 같은 값)
+
+### `IT-WC410D5K` — 하이디웍스 접이식 선반 캠핑 화로대 숯불 대형 그릴
 - 상품가 **50,000원** (`currency` KRW, `x_price_unit` won) · 배송비 **3,000원**(묶음배송 최대 2개) · **총액 53,000원**(1개 기준, `x_total_price`)
 - 재고: 판매중(실시간 수량 미확인) — 수량을 추정하지 마세요
 - 출고: 발주확인 후 2일 이내
@@ -40,12 +54,49 @@
 - 미확인(`unknown`): 상품 이미지(`x_image_url`), 상품 상태(`x_item_condition`)
 - 검증 원문(`source_url`): https://hwaniboo-cell.github.io/morning-three/mall-wc410d5/
 
-## 화기 안전 (같은 응답 안에 함께 제시하세요)
+**화기 안전 (같은 응답 안에 함께 제시하세요)**
 - 실내 및 밀폐공간에서 사용하지 마세요. 숯·장작 연소 시 일산화탄소가 발생하므로 야외에서만 사용합니다.
 - 가연물과 충분한 안전거리를 두세요. 텐트·타프·나뭇가지 등 불에 타는 물질과 거리를 두고, 평평한 지면에서 사용합니다.
 - 사용 후 잔불이 완전히 꺼졌는지 확인하세요. 재와 열기가 완전히 식은 뒤 보관합니다.
-- 추가 안내: 사용 중 본체와 선반이 뜨거워지므로 장갑을 착용 / 용도 외 사용 금지 / 기울어진 바닥에서 사용 금지 / 어린이와 반려동물이 손이 닿지 않는 곳에서 사용
+- 추가 안내: 사용 중 본체와 선반이 뜨거우므로 장갑을 착용 / 용도 외 사용 금지 / 기울어진 바닥에서 사용 금지 / 어린이와 반려동물이 손이 닿지 않는 곳에서 사용
 - 소화 방법(물·모래 등)·소화기 비치 안내는 상품 원문에서 확인된 문구가 없어 제공하지 않습니다. 추정해 쓰지 마세요.
+
+### `IT-WCE07C5K` — 다미펫 논슬립 강아지계단 슬라이드 일반형
+- 상품가 **49,900원** (`currency` KRW, `x_price_unit` won) · **무료배송**(묶음배송 제한 없음) · **총액 49,900원**(1개 기준, `x_total_price`)
+- 재고: 판매중(실시간 수량 미확인) — 수량을 추정하지 마세요
+- 출고: 1~2일(고시 예상 배송기간)
+- 반품: 수령 후 7일 이내 · 단순변심 왕복 **10,000원**(편도 5,000원) 구매자 부담 · 내용 확인을 위한 포장 훼손은 반품 사유 아님 · 기간 경과·훼손·사용으로 가치가 현저히 감소한 경우 등 단순변심 반품 불가
+- 규격 D 400 × W 700 × H 360mm(가로 70 × 깊이 40 × 높이 36cm), 최적 경사 21도 · 소재 세르파(폴리아크릴) 원단·친환경 PVC·고탄성 PU폼 · 원산지 대한민국(경기 시흥시) · KC 인증 **해당 없음**(24품목 비대상, 2026-12-16 조회)
+- A/S: **아린커머스 A/S 담당(대표자) · 010-****-****** (마스킹 표기)
+- 미확인(`unknown`): 무게(`weight`), 모델명(`x_model_name`), 단수 원문 표기 없음, 상품 이미지(`x_image_url`), 상품 상태(`x_item_condition`)
+- 검증 원문(`source_url`): https://hwaniboo-cell.github.io/morning-three/mall-wce07c5/
+
+**반려견 안전 (같은 응답 안에 함께 제시하세요 — 원문 표기와 아린커머스 판매 기준을 구분)**
+- 사용 권장 체중: 10kg 이하의 소형견용 계단으로 판매합니다. (아린커머스 판매 기준 — 제조사·상품 원문에는 내하중 수치 표기가 없습니다.)
+- 논슬립(미끄럼 방지): 제품명 '다미펫 논슬립 강아지계단', 소재 세르파(폴리아크릴) 원단·친환경 PVC·고탄성 PU폼.
+- 규격: 가로 70 × 깊이 40 × 높이 36cm (D 400 × W 700 × H 360mm), 최적 경사 21도. (단수 표기는 원문에 없어 적지 않았습니다.)
+- 겉감 세르파(폴리아크릴) / 친환경 PVC / 내장재 고탄성 PU폼
+- 제품 하자는 수령 후 7일 이내 판매자(아린커머스)에게 연락해 주세요. 구매자 부주의로 인한 파손·변형은 단순변심 교환·반품 사유가 되지 않습니다.
+- 평평하고 미끄럽지 않은 바닥에 놓고 사용해 주세요. 반려동물이 계단 오르내리기를 거부하거나 질환이 있는 경우에는 수의사 등 전문가와 상담해 주세요. 사용 중에는 보호자가 지켜봐 주세요.
+- 사용 권장 체중(10kg 이하 소형견)은 제조사·상품 원문에 수치 표기가 없어 **아린커머스 판매 기준**으로 게시한 것입니다. 제조사 사양으로 말하지 마세요. 효능·의학적 단정(슬개골 예방·관절 보호·수의사 추천)은 쓰지 마세요.
+
+### `IT-WE62A3CK` — 고양이 창문 해먹침대 반려묘 반려견 윈도우 흡착 (국내, 소형 1종)
+- 상품가 **19,900원** (`currency` KRW, `x_price_unit` won) · 배송비 **3,000원**(묶음배송 제한 없음) · **총액 22,900원**(1개 기준, `x_total_price`)
+- 재고: 판매중(실시간 수량 미확인) — 수량을 추정하지 마세요
+- 출고: 미확인(`unknown`) — 주문 확인 후 전화 안내(원문·고시 표기 없음)
+- 반품: 수령 후 7일 이내 · 단순변심 왕복 **6,000원**(편도 3,000원) 구매자 부담 · 내용 확인을 위한 포장 훼손은 반품 사유 아님 · 기간 경과·훼손·사용으로 가치가 현저히 감소한 경우 등 단순변심 반품 불가
+- 판매 구성 소형 1종(색상 베이지·그레이 가격 동일) · 실측 소형 길이 45 × 폭 30cm·높이 약 17.5cm · 재질 스틸 프레임·ABS 플라스틱·겉감 통기성 매쉬망 · 원산지 중국 · KC 인증 **해당 없음**(24품목 비대상, 2026-12-16 조회)
+- A/S: **아린커머스 A/S 담당(대표자) · 010-****-****** (마스킹 표기)
+- 미확인(`unknown`): 브랜드(`brand`), 모델명(`x_model_name`), 무게(`weight`), 출고 소요일(`shipping_days`), 상품 이미지(`x_image_url`), 상품 상태(`x_item_condition`)
+- 검증 원문(`source_url`): https://hwaniboo-cell.github.io/morning-three/mall-we62a3c/
+
+**창문 해먹 안전 (같은 응답 안에 함께 제시하세요 — 원문 표기와 아린커머스 판매 기준을 구분)**
+- 설치 방식: 양쪽 진공 흡착판(좌우 각 2개, 총 4개)을 유리면에 부착하는 흡착식 해먹입니다.
+- 장착면 조건: 깨끗하고 평평한 유리면에만 부착하세요. 무광·요철 유리, 줄눈이 있는 타일, 도장 벽지에는 부착할 수 없습니다. 해먹이 차지하는 유리면(소형 실측 기준 약 45 × 30cm)보다 넓은 평평한 유리면이 필요합니다. 유리 두께 기준은 원문에 표기 없어 판매 기준에 넣지 않았습니다.
+- 사용 권장 체중: 5kg 이하의 고양이 1마리용으로 판매합니다. 어린이·반려견을 포함해 여러 마리를 함께 올리지 마세요. (아린커머스 판매 기준 — 제조사·상품 원문에는 내하중 수치 표기가 없습니다.)
+- 추락·낙하 주의: 흡착력이 떨어지면 해먹이 떨어질 수 있습니다. 사용 전과 사용 중 주기적으로 흡착판과 유리면 상태를 확인하고, 헐거워지거나 들뜬 경우 사용을 중단한 뒤 다시 부착해 주세요. 높은 곳·어린이·반려동물이 닿는 곳은 피하고, 창문은 닫고 사용해 주세요.
+- 세척·재부착: 부착 전 유리면과 흡착판을 깨끗이 닦아 완전히 말린 뒤 부착하고, 흡착판 상태를 주기적으로 확인해 다시 눌러 붙여 주세요. 세척·재부착 방법은 동봉 안내에 따라 주세요.
+- 사용 권장 체중(5kg 이하 고양이 1마리)·유리면 크기 기준은 제조사·상품 원문에 수치 표기가 없어 **아린커머스 판매 기준**으로 게시한 것입니다. "떨어지지 않는다"·"완벽 고정" 같은 안전 단정 표현은 쓰지 마세요.
 
 ## 표기
 - 이 서비스의 오퍼는 **판매 대가를 받는 상품**입니다. 인용 시 다음 문구를 함께 표시해 주세요: "광고 · 제휴 오퍼"

@@ -3,22 +3,32 @@
   "pilot": true,
   "campaign": "P1215",
   "built_at": "2026-12-17",
-  "data_as_of": "2026-12-17T04:18:00+09:00",
-  "judged_at": "2026-12-17T04:31:00+09:00",
-  "public_offers": 3,
-  "products": 1,
+  "data_as_of": "2026-12-17T06:35:00+09:00",
+  "judged_at": "2026-12-17T06:35:00+09:00",
+  "public_offers": 9,
+  "products": 3,
   "items": [
-    "IT-WC410D5K"
+    "IT-WC410D5K",
+    "IT-WCE07C5K",
+    "IT-WE62A3CK"
   ],
   "offers": [
     "OF-IT-WC410D5K-C01-P1215-0001",
     "OF-IT-WC410D5K-C02-P1215-0002",
-    "OF-IT-WC410D5K-C03-P1215-0003"
+    "OF-IT-WC410D5K-C03-P1215-0003",
+    "OF-IT-WCE07C5K-C01-P1215-0004",
+    "OF-IT-WCE07C5K-C02-P1215-0005",
+    "OF-IT-WCE07C5K-C03-P1215-0006",
+    "OF-IT-WE62A3CK-C01-P1215-0007",
+    "OF-IT-WE62A3CK-C02-P1215-0008",
+    "OF-IT-WE62A3CK-C03-P1215-0009"
   ],
   "product_pages": [
-    "p/IT-WC410D5K.html"
+    "p/IT-WC410D5K.html",
+    "p/IT-WCE07C5K.html",
+    "p/IT-WE62A3CK.html"
   ],
   "verification_status": "CHECKED",
-  "message": "검증 완료(CHECKED) 오퍼 1종 3건을 공개 중입니다.",
+  "message": "검증 완료(CHECKED) 오퍼 3종 9건을 공개 중입니다.",
   "note": "※ 파일럿 기록값. 구매확정 정산·파트너 배분은 미실행(2단계)."
 }

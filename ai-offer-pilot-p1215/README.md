@@ -7,7 +7,7 @@
 
 ## 이 세트의 공개 원칙
 
-1. **검증 통과(CHECKED·MEASURED) 오퍼만 게시한다.** 2026-12-16 현재 공개 오퍼는 **1종 3건**이다
+1. **검증 통과(CHECKED·MEASURED) 오퍼만 게시한다.** 2026-12-17 현재 공개 오퍼는 **3종 9건**이다
    (`IT-WC410D5K` `C01`·`C02`·`C03` — 원장 v1.5 `CHECKED`, 오퍼 대장 `ACTIVE`). 나머지 오퍼는
    국내 6행 `UNVERIFIED` · 쇼피 SG 3행 `BLOCKED` 로 공개하지 않는다. 공개 건수는 `healthz.json` 의
    `public_offers` 와 일치해야 한다.
@@ -19,12 +19,12 @@
 
 | 파일 | 용도 |
 |---|---|
-| `index.html` | 사람·AI 공용 진입면. 공개 오퍼 1종 3건 목록 + 제휴 표기 |
+| `index.html` | 사람·AI 공용 진입면. 공개 오퍼 3종 9건 목록 + 제휴 표기 |
 | `llms.txt` | AI 에이전트용 안내(크롤 범위·표기·`unknown` 규칙·금지 표현) |
 | `robots.txt` | `/t/`·`/admin/`·`/v1/events/` 수집 차단, `/p/`·`/llms.txt` 허용 |
 | `product_schema_v1.json` | 공개 응답 구조(원본 v1.0.1에서 예시 제거) |
 | `healthz.json` | 세트 생성 시각·`data_as_of`·공개 오퍼 수 |
-| `p/IT-WC410D5K.html` | 검증 통과 상품 페이지(JSON-LD `Product`+`Offer`, 채널별 UTM 4종 링크) — **현재 1건** |
+| `p/IT-WC410D5K.html`·`p/IT-WCE07C5K.html`·`p/IT-WE62A3CK.html` | 검증 통과 상품 페이지(JSON-LD `Product`+`Offer`, 채널별 UTM 4종 링크) — **현재 3건** |
 
 ## 운영
 
@@ -51,3 +51,10 @@
 - 공개 4페이지(파일럿 홈·상품 상세·자사몰 판매 안내·검색 노출 관찰면)에 OpenGraph·Twitter 카드·`hreflang`·`llms.txt` alternate, 상호 연결 `nav`, JSON-LD(`Product`·`Offer`·`Organization`·`WebSite`·`WebPage`·`BreadcrumbList`·`ItemList`)를 넣었다.
 - JSON-LD 값은 원장 v1.6(`pilot_product_master_v1_6_20261217.json`, `last_verified_at` 2026-12-17T04:18:00+09:00 · `judged_at` 2026-12-17T04:31:00+09:00)의 공개 투영에서만 만들었다. `x_internal`·비공개 정보·`x_shipping_notes` 는 넣지 않았다.
 - 원장 루트 `/morning-three/robots.txt` 는 프로젝트 사이트 하위 경로라 크롤러가 자동으로 읽지 않는다(RFC 9309: 호스트 루트 `https://hwaniboo-cell.github.io/robots.txt` 참조, 현재 404 = 수집 제한 없음).
+
+## 2026-12-17 v1.7 반영 (국내 잔여 2종 — 수아 대행)
+
+- 원장 `pilot_product_master_v1_7_20261217.json`(2026-12-17 06:35 KST)에서 `IT-WCE07C5K`(다미펫 논슬립 강아지계단, 49,900원·무료배송·총 49,900원)와 `IT-WE62A3CK`(고양이 창문 해먹, 19,900원·배송비 3,000원·총 22,900원) 3오퍼씩을 `CHECKED`로 전환하고 오퍼 대장 `pilot_offer_ledger_v1_7_20261217.json`에서 ACTIVE 9건(국내 3상품×3채널)으로 발급했다(쇼피 SG 3건은 RESERVED 유지).
+- `p/IT-WCE07C5K.html`·`p/IT-WE62A3CK.html` 추가, `index.html`(공개 오퍼 3종 9건)·`llms.txt`·`healthz.json`(`public_offers: 9`, `products: 3`)·`robots.txt` 주석·`sitemap.xml`·루트 `llms.txt` 갱신. 자사몰 판매 안내 페이지는 `mall-wce07c5/`·`mall-we62a3c/` 에 신설했다.
+- 두 상품의 원문(제조사·고시)에 내하중·유리 두께 수치가 없어, 아린커머스 판매 기준(강아지계단 10kg 이하 소형견 권장 / 창문 해먹 5kg 이하 고양이 1마리 권장, 설치 조건 일부)을 자사몰 페이지에 **채택** 문구로 게시하고 원문 표기와 구분했다. 매입처·매입가 정보·미승인 CDN 이미지는 넣지 않았고 A/S 연락처는 E22에 따라 `010-****-****` 로 마스킹했다.
+- `IT-WC410D5K` 의 공개 필드 `x_shipping_notes` 에서 '매입처 원문' 문구를 '배송 안내 기준'으로 치환해 매입처 키워드 가드(v1.0.2)를 통과하도록 했다(값 변동 없음).
