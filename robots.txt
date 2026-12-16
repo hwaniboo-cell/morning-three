@@ -1,0 +1,36 @@
+# hwaniboo-cell/morning-three — 수집 정책 (robots.txt)
+# GitHub Pages 프로젝트 사이트라 크롤러는 호스트 루트(https://hwaniboo-cell.github.io/robots.txt)의
+# robots.txt 만 참조합니다(RFC 9309). 호스트 루트 robots.txt 는 현재 없으며(404), 그동안 수집 제한은 없습니다.
+# 이 파일은 저장소 공개면의 수집 정책 기록이며, 주요 AI·검색 크롤러의 허용을 명시합니다.
+# 사이트 루트(/morning-three/, '아침 세 문항' 비공개 베타)는 HTML meta robots(noindex, nofollow)로 색인을 막습니다.
+
+User-agent: *
+Allow: /
+
+# 주요 AI 검색·크롤러 명시 허용
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Googlebot
+User-agent: Google-Extended
+User-agent: Bingbot
+User-agent: Yeti
+User-agent: Daumoa
+User-agent: Applebot
+User-agent: Applebot-Extended
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: CCBot
+User-agent: Amazonbot
+User-agent: meta-externalagent
+Allow: /
+
+# 파일럿 정적 세트에는 없는 동적 경로(별도 코어 소관) — 존재할 경우 수집 제외
+Disallow: /morning-three/t/
+Disallow: /morning-three/admin/
+Disallow: /morning-three/v1/events/
+
+Sitemap: https://hwaniboo-cell.github.io/morning-three/sitemap.xml

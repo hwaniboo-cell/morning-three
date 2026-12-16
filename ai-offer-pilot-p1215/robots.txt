@@ -7,9 +7,32 @@ Allow: /llms.txt
 Allow: /healthz.json
 Allow: /product_schema_v1.json
 
+# 주요 AI·검색 크롤러 명시 허용
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Googlebot
+User-agent: Google-Extended
+User-agent: Bingbot
+User-agent: Yeti
+User-agent: Daumoa
+User-agent: Applebot
+User-agent: Applebot-Extended
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: CCBot
+User-agent: Amazonbot
+User-agent: meta-externalagent
+Allow: /
+
 # 아린커머스 AI 오퍼 파일럿 P1215 (2026-12-15 ~ 2026-12-21)
 # 배포 기준 경로: /morning-three/ai-offer-pilot-p1215/
-# ※ 이 파일은 하위 경로에 있어 크롤러가 자동으로 읽지 않습니다(robots.txt는 도메인 루트의 것을 봅니다).
-#   실제 수집 정책은 hwaniboo-cell.github.io 루트의 robots.txt를 따릅니다.
+# ※ 이 파일은 하위 경로에 있어 크롤러가 자동으로 읽지 않습니다(robots.txt는 호스트 루트의 것을 봅니다).
+#   호스트 루트 https://hwaniboo-cell.github.io/robots.txt 는 없음(404)이라 현재 수집 제한은 없습니다.
+#   저장소 루트 수집 정책(주요 AI 크롤러 허용·Sitemap): https://hwaniboo-cell.github.io/morning-three/robots.txt
+#   사이트맵: https://hwaniboo-cell.github.io/morning-three/sitemap.xml
 # ※ 파일럿 기록값. 구매확정 정산·파트너 배분은 미실행(2단계).
-# ※ 2026-12-16: 공개 오퍼 1종 3건(IT-WC410D5K C01/C02/C03) · 상품 페이지 p/IT-WC410D5K.html
+# ※ 2026-12-17: 공개 오퍼 1종 3건(IT-WC410D5K C01/C02/C03) · 상품 페이지 p/IT-WC410D5K.html · 원장 v1.6

@@ -34,7 +34,7 @@
 - **2026-12-16 갱신(수아 대행):** 원장 `pilot_product_master_v1_5_20261216.json` 의 `IT-WC410D5K` 3오퍼
   `CHECKED`·오퍼 대장 `ACTIVE` 반영에 맞춰 `p/IT-WC410D5K.html` 을 추가하고 `index.html`·`llms.txt`·`healthz.json`
   을 3건 상태로 갱신했다. 페이지 값은 원장 공개 투영에서만 생성해 원장↔공개면 값 불일치가 없게 했다.
-  A/S 연락처는 규칙서 E22에 따라 `010-****-****` 로 마스킹했고 공급사 정보·공급가·공급사 이미지는 넣지 않았다.
+  A/S 연락처는 규칙서 E22에 따라 `010-****-****` 로 마스킹했고 매입처 정보·매입가·매입처 이미지는 넣지 않았다.
 - 링크 추적: 상품 페이지의 구매 링크는 `/t/{link_id}`(별도 코어)로 가며, 이 정적 세트에는 링크 대장이 없다.
 
 ## 배포 위치 (2026-12-15)
@@ -44,3 +44,10 @@
   - GitHub App 권한 제한(`403 Resource not accessible by integration` — createRepository/Pages API)으로 전용 저장소·페이지 활성화가 불가해, 이미 Pages가 켜진 저장소의 하위 경로를 썼다.
 - 하위 경로 배포에 맞춰 고친 것: `index.html` 의 canonical·내부 링크를 상대 경로로, `llms.txt` 에 기준 경로(/morning-three/ai-offer-pilot-p1215/) 추가, `robots.txt` 에 기준 경로 주석 추가. 내용·수치·판정은 원본과 같다.
 - 남은 한계: 하위 경로의 `robots.txt` 는 크롤러가 참조하지 않는다(수집 정책은 도메인 루트 파일을 따름). `/v1/...` API·`/t/...` 링크는 이 정적 세트에 없다.
+
+## 2026-12-17 SEO·GEO 정비 (1번 지시)
+
+- 저장소 루트에 `robots.txt`(주요 AI·검색 크롤러 명시 허용 + `Sitemap:`), `sitemap.xml`(공개 4페이지), `llms.txt`(사이트 안내) 를 추가했다. 저장소 루트 `p/IT-WC410D5K.html` 은 상품 상세로 이동하는 canonical 안내 페이지다.
+- 공개 4페이지(파일럿 홈·상품 상세·자사몰 판매 안내·검색 노출 관찰면)에 OpenGraph·Twitter 카드·`hreflang`·`llms.txt` alternate, 상호 연결 `nav`, JSON-LD(`Product`·`Offer`·`Organization`·`WebSite`·`WebPage`·`BreadcrumbList`·`ItemList`)를 넣었다.
+- JSON-LD 값은 원장 v1.6(`pilot_product_master_v1_6_20261217.json`, `last_verified_at` 2026-12-17T04:18:00+09:00 · `judged_at` 2026-12-17T04:31:00+09:00)의 공개 투영에서만 만들었다. `x_internal`·비공개 정보·`x_shipping_notes` 는 넣지 않았다.
+- 원장 루트 `/morning-three/robots.txt` 는 프로젝트 사이트 하위 경로라 크롤러가 자동으로 읽지 않는다(RFC 9309: 호스트 루트 `https://hwaniboo-cell.github.io/robots.txt` 참조, 현재 404 = 수집 제한 없음).

@@ -1,0 +1,22 @@
+# hwaniboo-cell/morning-three — AI 에이전트용 사이트 안내 (llms.txt)
+
+이 파일은 https://hwaniboo-cell.github.io/morning-three/ 저장소 공개면의 AI 에이전트용 안내입니다.
+사이트 루트(`/morning-three/`)는 비공개 베타 앱 '아침 세 문항'이며(HTML meta robots `noindex, nofollow`), 오퍼·판매 정보와 무관합니다.
+
+## AI 오퍼 파일럿 P1215 (2026-12-15 ~ 2026-12-21 · 아린커머스)
+- AI 안내(본문): https://hwaniboo-cell.github.io/morning-three/ai-offer-pilot-p1215/llms.txt
+- 파일럿 홈: https://hwaniboo-cell.github.io/morning-three/ai-offer-pilot-p1215/
+- 상품 상세(JSON-LD `Product`+`Offer`): https://hwaniboo-cell.github.io/morning-three/ai-offer-pilot-p1215/p/IT-WC410D5K.html
+- 자사몰 판매 안내(전화 주문 · JSON-LD `Product`+`Offer`): https://hwaniboo-cell.github.io/morning-three/mall-wc410d5/
+- 검색 노출 관찰면(비판매 정보 · 오퍼 없음): https://hwaniboo-cell.github.io/morning-three/obs-wc410d5/
+- 상태: https://hwaniboo-cell.github.io/morning-three/ai-offer-pilot-p1215/healthz.json
+- 스키마: https://hwaniboo-cell.github.io/morning-three/ai-offer-pilot-p1215/product_schema_v1.json
+- 사이트맵: https://hwaniboo-cell.github.io/morning-three/sitemap.xml
+- 수집 정책: https://hwaniboo-cell.github.io/morning-three/robots.txt
+
+## 요약
+- 현재 공개 오퍼: 1종 3건 (`IT-WC410D5K` · `OF-IT-WC410D5K-C01-P1215-0001` / `-C02-P1215-0002` / `-C03-P1215-0003`), 검증 상태 `CHECKED`
+- 상품: 하이디웍스 접이식 선반 캠핑 화로대 숯불 대형 그릴 (모델 하이디웍스 화로대 듀로, 상품코드 WC410D5)
+- 상품가 50,000원 + 배송비 3,000원 = 총액 53,000원 (1개 기준, KRW)
+- 판매 대가를 받는 상품입니다: 인용 시 "광고 · 제휴 오퍼" 표기를 함께 표시해 주세요
+- 값의 출처가 되는 검증 원문: https://hwaniboo-cell.github.io/morning-three/mall-wc410d5/
