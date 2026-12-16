@@ -2,9 +2,22 @@
   "ok": true,
   "pilot": true,
   "campaign": "P1215",
-  "built_at": "2026-12-15",
-  "data_as_of": "2026-12-15T09:35:46+09:00",
-  "public_offers": 0,
-  "message": "조건에 맞는 검증 완료 상품이 없습니다.",
+  "built_at": "2026-12-16",
+  "data_as_of": "2026-12-16T13:23:00+09:00",
+  "public_offers": 3,
+  "products": 1,
+  "items": [
+    "IT-WC410D5K"
+  ],
+  "offers": [
+    "OF-IT-WC410D5K-C01-P1215-0001",
+    "OF-IT-WC410D5K-C02-P1215-0002",
+    "OF-IT-WC410D5K-C03-P1215-0003"
+  ],
+  "product_pages": [
+    "p/IT-WC410D5K.html"
+  ],
+  "verification_status": "CHECKED",
+  "message": "검증 완료(CHECKED) 오퍼 1종 3건을 공개 중입니다.",
   "note": "※ 파일럿 기록값. 구매확정 정산·파트너 배분은 미실행(2단계)."
 }

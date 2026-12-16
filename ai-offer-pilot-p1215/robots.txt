@@ -4,6 +4,7 @@ Disallow: /admin/
 Disallow: /v1/events/
 Allow: /p/
 Allow: /llms.txt
+Allow: /healthz.json
 Allow: /product_schema_v1.json
 
 # 아린커머스 AI 오퍼 파일럿 P1215 (2026-12-15 ~ 2026-12-21)
@@ -11,3 +12,4 @@ Allow: /product_schema_v1.json
 # ※ 이 파일은 하위 경로에 있어 크롤러가 자동으로 읽지 않습니다(robots.txt는 도메인 루트의 것을 봅니다).
 #   실제 수집 정책은 hwaniboo-cell.github.io 루트의 robots.txt를 따릅니다.
 # ※ 파일럿 기록값. 구매확정 정산·파트너 배분은 미실행(2단계).
+# ※ 2026-12-16: 공개 오퍼 1종 3건(IT-WC410D5K C01/C02/C03) · 상품 페이지 p/IT-WC410D5K.html
