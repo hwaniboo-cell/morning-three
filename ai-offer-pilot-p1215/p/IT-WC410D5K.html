@@ -21,6 +21,11 @@ h2{font-size:1.1rem;margin-top:2rem;border-bottom:1px solid var(--line);padding-
 table{width:100%;border-collapse:collapse;margin:.8rem 0;font-size:.92rem}
 th,td{border:1px solid var(--line);padding:.45rem .6rem;text-align:left;vertical-align:top}
 th{background:#fafafa;font-weight:600;width:9rem}
+table.offers{table-layout:fixed}
+table.offers th{width:6.5rem}
+table.offers th:nth-child(2){width:15rem}
+table.offers td:nth-child(1),table.offers td:nth-child(2){white-space:nowrap;overflow-wrap:anywhere}
+table.offers td:nth-child(4){word-break:break-all;font-size:.82rem}
 code{background:#f4f4f4;padding:.05rem .3rem;border-radius:4px;font-size:.88em;word-break:break-all}
 a{color:#0b4f9c}
 .tag{display:inline-block;font-size:.72rem;font-weight:700;color:#333;background:#eee;border-radius:4px;padding:0 .35rem;margin-right:.35rem}
@@ -305,7 +310,7 @@ footer{margin-top:2.5rem;font-size:.85rem;color:#666;border-top:1px solid #eee;p
 
 <h2>채널별 오퍼 링크 (UTM 고정)</h2>
 <p class="muted">AI 채널별로 <code>utm_source</code>(채널 코드) · <code>utm_medium=ai_offer</code> · <code>utm_campaign=p1215</code> · <code>utm_content</code>(오퍼 ID 소문자)를 붙인 착지 주소입니다. 표기 통제 등급(<code>x_channel_grade</code>)을 함께 적습니다.</p>
-<table>
+<table class="offers">
     <tr><th>채널</th><th>오퍼 ID</th><th>표기 등급</th><th>링크</th></tr>
     <tr><td>C01</td><td><code>OF-IT-WC410D5K-C01-P1215-0001</code></td><td>CONTROLLED</td><td><a href="https://hwaniboo-cell.github.io/morning-three/mall-wc410d5/?utm_source=c01&amp;utm_medium=ai_offer&amp;utm_campaign=p1215&amp;utm_content=of-it-wc410d5k-c01-p1215-0001">https://hwaniboo-cell.github.io/morning-three/mall-wc410d5/?utm_source=c01&amp;utm_medium=ai_offer&amp;utm_campaign=p1215&amp;utm_content=of-it-wc410d5k-c01-p1215-0001</a></td></tr>
     <tr><td>C02</td><td><code>OF-IT-WC410D5K-C02-P1215-0002</code></td><td>DISCLOSURE_UNCONTROLLED</td><td><a href="https://hwaniboo-cell.github.io/morning-three/mall-wc410d5/?utm_source=c02&amp;utm_medium=ai_offer&amp;utm_campaign=p1215&amp;utm_content=of-it-wc410d5k-c02-p1215-0002">https://hwaniboo-cell.github.io/morning-three/mall-wc410d5/?utm_source=c02&amp;utm_medium=ai_offer&amp;utm_campaign=p1215&amp;utm_content=of-it-wc410d5k-c02-p1215-0002</a></td></tr>
