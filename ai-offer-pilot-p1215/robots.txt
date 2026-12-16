@@ -35,4 +35,4 @@ Allow: /
 #   저장소 루트 수집 정책(주요 AI 크롤러 허용·Sitemap): https://hwaniboo-cell.github.io/morning-three/robots.txt
 #   사이트맵: https://hwaniboo-cell.github.io/morning-three/sitemap.xml
 # ※ 파일럿 기록값. 구매확정 정산·파트너 배분은 미실행(2단계).
-# ※ 2026-12-17: 공개 오퍼 3종 9건(IT-WC410D5K·IT-WCE07C5K·IT-WE62A3CK C01/C02/C03) · 상품 페이지 3종 · 원장 v1.7
+# ※ 2026-12-17: 공개 오퍼 3종 9건(IT-WC410D5K·IT-WCE07C5K·IT-WE62A3CK C01/C02/C03) · 상품 페이지 3종 · 원장 v1.8

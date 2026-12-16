@@ -20,8 +20,8 @@
 
 ## 요약
 - 현재 공개 오퍼: 3종 9건 — `IT-WC410D5K`(C01~C03: `OF-IT-WC410D5K-C01-P1215-0001` / `-C02-P1215-0002` / `-C03-P1215-0003`) · `IT-WCE07C5K`(C01~C03: `OF-IT-WCE07C5K-C01-P1215-0004` / `-C02-P1215-0005` / `-C03-P1215-0006`) · `IT-WE62A3CK`(C01~C03: `OF-IT-WE62A3CK-C01-P1215-0007` / `-C02-P1215-0008` / `-C03-P1215-0009`), 검증 상태 `CHECKED`
-- 상품 1: 하이디웍스 접이식 선반 캠핑 화로대 숯불 대형 그릴 (모델 하이디웍스 화로대 듀로, 상품코드 WC410D5) — 상품가 50,000원 + 배송비 3,000원 = 총액 53,000원 (1개 기준, KRW) — 검증 원문 https://hwaniboo-cell.github.io/morning-three/mall-wc410d5/
-- 상품 2: 다미펫 논슬립 강아지계단 슬라이드 일반형 (상품코드 WCE07C5) — 상품가 49,900원 + 무료배송 = 총액 49,900원 (1개 기준, KRW) — 검증 원문 https://hwaniboo-cell.github.io/morning-three/mall-wce07c5/
-- 상품 3: 고양이 창문 해먹침대 반려묘 반려견 윈도우 흡착 (상품코드 WE62A3C, 소형 1종) — 상품가 19,900원 + 배송비 3,000원 = 총액 22,900원 (1개 기준, KRW) — 검증 원문 https://hwaniboo-cell.github.io/morning-three/mall-we62a3c/
+- 상품 1: 하이디웍스 접이식 선반 캠핑 화로대 숯불 대형 그릴 (모델 하이디웍스 화로대 듀로, 상품코드 WC410D5) — 상품가 100,000원 + 배송비 3,000원 = 총액 103,000원 (1개 기준, KRW) — 검증 원문 https://hwaniboo-cell.github.io/morning-three/mall-wc410d5/
+- 상품 2: 다미펫 논슬립 강아지계단 슬라이드 일반형 (상품코드 WCE07C5) — 상품가 99,800원 + 무료배송 = 총액 99,800원 (1개 기준, KRW) — 검증 원문 https://hwaniboo-cell.github.io/morning-three/mall-wce07c5/
+- 상품 3: 고양이 창문 해먹침대 반려묘 반려견 윈도우 흡착 (상품코드 WE62A3C, 소형 1종) — 상품가 39,800원 + 배송비 3,000원 = 총액 42,800원 (1개 기준, KRW) — 검증 원문 https://hwaniboo-cell.github.io/morning-three/mall-we62a3c/
 - 판매 대가를 받는 상품입니다: 인용 시 "광고 · 제휴 오퍼" 표기를 함께 표시해 주세요
 - 상품별 안전 문구(화기·반려견·창문 해먹)는 https://hwaniboo-cell.github.io/morning-three/ai-offer-pilot-p1215/llms.txt 에 있습니다
